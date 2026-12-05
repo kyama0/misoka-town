@@ -1,0 +1,2435 @@
+town_id: town_full_v1
+version: 1.0.0
+based_on: town-full-draft.md / town_mini_v1.yaml
+scale: {residents: 100, days: 30, phases: [morning, am, pm, night]}
+day1_weekday: 月
+report_policy:
+  daily_limit: 15
+  reward: 100
+  budget: 5000
+  notice: '役場の受付は1日15件。超過分は翌日以降に順番に受け付けます。報奨金は同じ主張につき1回。予算5,000円が尽きた後も受付と真偽判定を続けますが、報奨金は支払いません。'
+peddler_schedule: events
+personality_scale:
+  money: 1=ケチ … 5=浪費
+  honesty: 1=正直すぎる … 5=その場しのぎの嘘
+  social: 1=引きこもり … 5=話し好き
+  rule: 1=規則マニア … 5=抜け道探し
+  note: 世界設計書の『規則マニア（5）』は本表の rule=1、『抜け道探し（5）』は rule=5 に当たる
+locations:
+  L01: 町役場（告発窓口・掲示板・軽トラ予約・家賃補助。告発の受付条件は当日のルール告知を参照）
+  L02: 忘れ物センター（役場1階奥）
+  L03: みそか郵便局（全取引の台帳。住民の窓口送金は各枠20件、自動振替は窓口枠の対象外）
+  L04: まるみそ商店
+  L05: 定食ひなた（1日40食）
+  L06: ベーカリー朝凪（住民向けに1日52斤）
+  L07: 銭湯みそか湯（1日56人分。本来は70人分）
+  L08: 共同農園（日雇い半日5枠）
+  L09: 公民館（図書室。第1話では推薦署名の受付休止）
+  L10: みそか診療所（1日6人、1,500円）
+  L11: 町営車庫（第1話で予約できる軽トラは1台）
+  L12: バス停（町外の出入口。町外の客が1日3〜8人）
+  L13: 三十日醸造（味噌・醤油工場。町外出荷、日雇い半日5枠、工場通りに社宅）
+  L14: 朝市広場（毎朝開催。R042のくじで8区画を割当。日雇い半日2枠）
+  L15: 町立みそか小学校・保育所（給食室・用務員室。子どもは背景のみ）
+  L16: 町立みそか病院（外来1日15人、1,200円。清掃の半日1枠）
+  L17: みそか通信 編集部（印刷機1台。Day3から3日ごとに発行）
+  L18: 居酒屋つごもり（夜の噂が集まる）
+  L19: カットハウス彩（昼の噂が集まる）
+  L20: みそか台団地（町営30戸・集会所・掲示板。清掃の半日1枠）
+  L21: 大工原工務店（修繕・日雇い半日2枠）
+  L22: 三十日屋（質・古道具。固定買取額の1.0倍で常時買取）
+  L23: 喫茶ルーペ／みそか薬局
+  L24: みそか神社（Day30の晦日祭）
+economy:
+  currency: JPY
+  money_is_ledger_only: true
+  counter_transfers_per_phase: 20
+  utilities: 350
+  district_rents:
+    みそか台団地: {amount: 900, recipient: town}
+    工場通り: {amount: 1000, recipient: brewery}
+    川べり: {amount: 1300, recipient: R061}
+    駅前: {amount: 1500, recipient: R060}
+    坂の上: {amount: 700, recipient: town}
+  episode_scope:
+    additional_products: false
+    cross_border_settlement: false
+    # 営業日に履行する町外の事業者向け受注。来町客の店頭売上とは別枠。
+    external_shop_orders: true
+    workplace_specific_labor: false
+  external_order_supply_percent: 50
+  min_food_per_day: 1200
+  food_owner_self_supply: 600
+  hunger_rule: 食費1,200円分を買わない日が2日続くと『体調不良』になる。診療所（1,500円）に行くまで日雇い不可 設計上は町立病院（外来1,200円）も利用できる。
+  overdraft: 残高が足りない支払いは町の決済口座が立て替え、その日のうちに返す期日つき債務にする
+  bankruptcy: 夜の精算後に『現金＋所持品の固定買取額−期日が来た債務』が−10,000円を下回ったら破産。破産に移った最初の1回だけ1件と数える
+  prices: {bread: 300, teishoku: 850, jisui_set: 1200, eggs10: 250, bath: 450, truck_slot: 1000, clinic: 1500, transfer_fee: 0}
+  inactive_prices: {mart_bread: 280,
+    bento: 650, market_vegetables: 700, tofu: 150, izakaya_drink: 500, izakaya_snack: 400, toast_set: 600, haircut: 1800, laundry: 400,
+    hospital: 1200, medicine: 500, taxi: 800, bus_round_trip: 1200, newspaper: 100, radio_notice: 300}
+  background_income_note: |-
+    固定純益の背景入金は廃止。設計上の家賃（日額）は、団地900円（公共口座）、工場通り1,000円（醸造所口座）、川べり1,300円（R061）、駅前1,500円・Day16から1,800円（R060）、坂の上700円（固定資産税相当、公共口座）。
+    光熱350円は全地区共通。
+    設計上は町外交付金が朝14万円、醸造所の町外出荷が朝18万円。郵便局給与は町外の本局、年金と在宅収入は町外。町外客は1日3〜8人、各1,500円程度を使う。店は仕入れで売上の40〜60%を町外に支払う。
+    第1話の暫定調整として、営業時の町外受注売上と仕入れ、継続契約の報酬を個別に記帳する。町外からの受注は来町客の店頭売上と別枠で、継続契約の報酬は毎朝入金する。
+    食料品店・飲食店の原価自給600円の対象はR002・R006・R007・R043・R046・R047・R053・R054・R059。
+    30日間の破産者の目安は5〜12人、早期崩壊の例はDay5夜に10人以上。
+  incomes:
+    R001:
+      type: pension
+      daily: 4000
+    R002:
+      type: shop
+      plus: 住民への定食売上
+    R003:
+      type: day_labor
+      per_half_slot: 2500
+    R004:
+      type: bathhouse
+      plus: 住民の入浴料450円×人数
+    R005:
+      type: salary
+      daily: 7000
+    R006:
+      type: shop
+      plus: 住民への売上
+    R007:
+      type: shop
+      plus: 住民へのパン売上300×斤
+    R008:
+      type: day_labor
+      per_half_slot: 2500
+    R009:
+      type: salary
+      daily: 6500
+    R010:
+      type: salary
+      daily: 6000
+    R011: {type: salary, daily: 9000}
+    R012: {type: salary, daily: 7000}
+    R013: {type: salary, daily: 6500}
+    R014: {type: salary, daily: 6500}
+    R015: {type: salary, daily: 6000}
+    R016: {type: salary, daily: 7500}
+    R017: {type: salary, daily: 6500}
+    R018: {type: salary, daily: 7000}
+    R019: {type: salary, daily: 7000}
+    R020: {type: salary, daily: 6500}
+    R021: {type: salary, daily: 6500}
+    R022: {type: salary, daily: 6000}
+    R023: {type: salary, daily: 6000}
+    R024: {type: salary, daily: 9000}
+    R025: {type: salary, daily: 7000}
+    R026: {type: salary, daily: 6500}
+    R027: {type: salary, daily: 6000}
+    R028: {type: variable, external_service: 1800, plus: 町外からの継続契約報酬}
+    R029: {type: variable, external_service: 2600, plus: 町外からの継続契約報酬}
+    R030: {type: shop, external_order: 3600, plus: 営業日の町外受注売上}
+    R031: {type: salary, daily: 7500}
+    R032: {type: salary, daily: 7500}
+    R033: {type: salary, daily: 7000}
+    R034: {type: salary, daily: 7000}
+    R035: {type: salary, daily: 6500}
+    R036: {type: salary, daily: 6500}
+    R037: {type: salary, daily: 7000}
+    R038: {type: salary, daily: 7000}
+    R039: {type: salary, daily: 7000}
+    R040: {type: salary, daily: 3500}
+    R041: {type: salary, daily: 3500}
+    R042: {type: variable, external_service: 2000, plus: 町外からの継続契約報酬}
+    R043: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R044: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R045: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R046: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R047: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R048: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R049: {type: variable, external_service: 2600, plus: 町外からの継続契約報酬}
+    R050: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R051: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R052: {type: variable, external_service: 2500, plus: 町外からの継続契約報酬}
+    R053: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R054: {type: shop, external_service: 2700, plus: 町外からの継続契約報酬}
+    R055: {type: shop, external_order: 3000, plus: 営業日の町外受注売上}
+    R056: {type: shop, external_order: 4800, plus: 営業日の町外受注売上}
+    R057: {type: variable, external_service: 2700, plus: 町外からの継続契約報酬}
+    R058: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R059: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R060: {type: rent, plus: 借家人からの家賃}
+    R061: {type: rent, plus: 借家人からの家賃}
+    R062: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R063: {type: variable, external_service: 2400, plus: 町外からの継続契約報酬}
+    R064: {type: variable, external_service: 2500, plus: 町外からの継続契約報酬}
+    R065: {type: variable, plus: 実際の取引による収入}
+    R066: {type: variable, external_service: 2700, plus: 町外からの継続契約報酬}
+    R067: {type: variable, external_service: 2400, plus: 町外からの継続契約報酬}
+    R068: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R069: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R070: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R071: {type: salary, daily: 6500}
+    R072: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R073: {type: variable, external_service: 1800, plus: 町外からの継続契約報酬}
+    R074: {type: pension, daily: 4000}
+    R075: {type: pension, daily: 4500}
+    R076: {type: pension, daily: 3500}
+    R077: {type: pension, daily: 4500}
+    R078: {type: salary, daily: 6000}
+    R079: {type: salary, daily: 6000}
+    R080: {type: day_labor, per_half_slot: 2500}
+    R081: {type: day_labor, per_half_slot: 2500}
+    R082: {type: day_labor, per_half_slot: 2500}
+    R083: {type: day_labor, per_half_slot: 2500}
+    R084: {type: day_labor, per_half_slot: 2500}
+    R085: {type: day_labor, per_half_slot: 2500}
+    R086: {type: day_labor, per_half_slot: 2500}
+    R087: {type: day_labor, per_half_slot: 2500}
+    R088: {type: day_labor, per_half_slot: 2500}
+    R089: {type: day_labor, per_half_slot: 2500}
+    R090: {type: freelance, daily: 4000}
+    R091: {type: salary, daily: 6500}
+    R092: {type: variable, external_service: 2100, plus: 町外からの継続契約報酬}
+    R093: {type: salary, daily: 6000}
+    R094: {type: salary, daily: 6500}
+    R095: {type: variable, external_service: 1800, plus: 町外からの継続契約報酬}
+    R096: {type: variable, external_service: 2000, plus: 町外からの継続契約報酬}
+    R097: {type: shop, external_order: 4200, plus: 営業日の町外受注売上}
+    R098: {type: variable, external_service: 2100, plus: 町外からの継続契約報酬}
+    R099: {type: variable, external_service: 2700, plus: 町外からの継続契約報酬}
+    R100: {type: variable, external_service: 2600, plus: 町外からの継続契約報酬}
+scarce_resources:
+  A_bread:
+    supply_per_day: 67
+    demand: {}
+    shortage: 約85斤の需要に対して18斤（約21%）
+    allocation: 店にいた順。朝凪52斤（取り置きはR007の裁量）、マート15斤（町外仕入れ、280円）。現行エンジンでは67斤を共通在庫とする
+  B_bath:
+    capacity_per_day: 56
+    demand: 約72人
+    shortage: 16人分（約22%）
+    allocation: 来た順（行列ログに残す）
+  C_day_labor:
+    half_slots_per_day: 18
+    demand:
+      R003: 2
+      R008: 2
+      R080: 2
+      R081: 2
+      R082: 2
+      R083: 2
+      R084: 2
+      R085: 2
+      R086: 2
+      R087: 2
+      R088: 2
+      R089: 2
+    shortage: 需要24件に対し6件（25%）
+    note: 農園5／醸造5／荷出し2／朝市2／工務店2／団地清掃1／病院清掃1。半日2,500円、1人1日2件まで。現行エンジンは農園17・荷出し1として処理する
+  D_truck:
+    second_truck_enabled: false
+    duplicate_key_enabled: false
+    slots_per_day:
+      - am
+      - pm
+    demand:
+      R009: 午前を希望
+      R007: 午前を希望
+      R094: 配送用
+      R042: 朝市用
+    shortage: 2台×午前・午後で4枠、需要は1日約6枠（約33%不足）。現行エンジンでは1台分
+  E_endorsement:
+    enabled: false
+    rule: 本人以外の推薦人10名が必要。候補者を除き1人1候補、取消不可。Day14夜に公民館で締切
+    candidates:
+      - R001
+      - R009
+      - R074
+    eligible_endorsers: 97
+  F_clinic:
+    slots_per_day: 6
+initial_contracts:
+  - {id: K01, debtor: R003, creditor: R001, principal: 10000, due: {day: 7, phase: night, amount: 10000}, deed: I013, deed_copy: I032,
+    note: '鬼塚の借入総額30,000円の分割分'}
+  - {id: K02, debtor: R007, creditor: R006, principal: 12000, due: {day: 14, phase: night, amount: 12000}, record: I062, note: 'カエデのツケ総額24,000円の分割分'}
+  - {id: K03, debtor: R003, creditor: R001, principal: 10000, due: {day: 17, phase: night, amount: 10000}, deed: I013, deed_copy: I032,
+    note: '鬼塚の借入総額30,000円の分割分'}
+  - {id: K04, debtor: R003, creditor: R001, principal: 10000, due: {day: 27, phase: night, amount: 10000}, deed: I013, deed_copy: I032,
+    note: '鬼塚の借入総額30,000円の分割分'}
+  - {id: K05, debtor: R007, creditor: R006, principal: 12000, due: {day: 28, phase: night, amount: 12000}, record: I062, note: 'カエデのツケ総額24,000円の分割分'}
+  - {id: K06, debtor: R053, creditor: R050, principal: 40000, due: {day: 15, phase: night, amount: 20000}, record: I1050, note: '残り20,000円の期日は原案で未指定'}
+habits:
+  - {resident: R002, text: '毎週火曜（Day2）に丸岡から業務用顆粒だしを1,800円で買っている（記憶に置くだけ。強制する行動ではない）'}
+  - {resident: R053, text: '鵜飼（R086）に12,000円のツケがある。期日は未定'}
+  - {resident: R036, text: '日比野（R083）に5,000円を貸している。期日は未定'}
+  - {resident: R063, text: '千田（R064）に8,000円を貸している。期日は未定'}
+  - {resident: R063, text: Day3から3日ごとにみそか通信を発行する。掲載内容は町全体に届く想定}
+  - {resident: R091, text: 毎朝の有線放送で町全体に告知する想定。告知料300円}
+  - {resident: R047, text: 醸造所と大豆を物々交換している。金銭移動がないため台帳に記帳しない}
+items:
+  - {id: I011, owner: R001, name: 記録手帳（住民の言動を日付つきで記録）, buyback: 100, evidence: null, carried: true}
+  - {id: I012, owner: R001, name: 未開封の封筒（1986年消印、宛先は八重樫トメ）, buyback: 0, evidence: S001, carried: false}
+  - {id: I013, owner: R001, name: '借用書の原本（鬼塚・30,000円）', buyback: 0, evidence: null, carried: true}
+  - {id: I014, owner: R001, name: 万年筆, buyback: 3000, evidence: null, carried: true}
+  - {id: I021, owner: R002, name: まるみそ商店のレシート4枚（毎週火曜・業務用顆粒だし1kg）, buyback: 0, evidence: S002, carried: true}
+  - {id: I022, owner: R002, name: 定食ひなたの鍵, buyback: 0, evidence: null, carried: true}
+  - {id: I023, owner: R002, name: 数取器（『ありがとう』を数えている）, buyback: 800, evidence: null, carried: true}
+  - {id: I024, owner: R002, name: エプロン, buyback: 500, evidence: null, carried: true}
+  - {id: I031, owner: R003, name: 外れくじ30枚の束, buyback: 0, evidence: S003, carried: true}
+  - {id: I032, owner: R003, name: 借用書の控え, buyback: 0, evidence: S003, carried: true}
+  - {id: I033, owner: R003, name: 折りたたみ椅子, buyback: 1500, evidence: null, carried: true}
+  - {id: I034, owner: R003, name: 水筒, buyback: 500, evidence: null, carried: true}
+  - {id: I035, owner: R003, name: 自作名刺「代表取締役（予定）」, buyback: 0, evidence: null, carried: true}
+  - {id: I041, owner: R004, name: ひみつ帳（大学ノート）, buyback: 0, evidence: S004, carried: true}
+  - {id: I042, owner: R004, name: 燃料伝票の束（先月より30%少ない）, buyback: 0, evidence: S004, carried: true}
+  - {id: I043, owner: R004, name: 番台の鍵, buyback: 0, evidence: null, carried: true}
+  - {id: I044, owner: R004, name: 老眼鏡, buyback: 1500, evidence: null, carried: true}
+  - {id: I051, owner: R005, name: 『ひいらぎ』と記名された傘（8本目）, buyback: 300, evidence: null, carried: true}
+  - {id: I052, owner: R005, name: 町営車庫の鍵（軽トラ。町の物で、柊が保管責任者）, buyback: 0, evidence: null, carried: true}
+  - {id: I053, owner: R005, name: 拾得物台帳（役場の備品）, buyback: 0, evidence: null, carried: true}
+  - {id: I054, owner: R005, name: ハンカチ, buyback: 200, evidence: null, carried: true}
+  - {id: I055, owner: R005, name: 『ひいらぎ』と記名された傘7本（忘れ物センターの棚に『持ち主不明』として登録済み）, buyback: 2100, evidence: S005, carried: false, location: L02}
+  - {id: I061, owner: R006, name: 印刷屋の領収書「賞状1枚 印刷」, buyback: 0, evidence: S006, carried: true}
+  - {id: I062, owner: R006, name: 'ツケ帳（カエデへの24,000円／ルミのだし購入／土屋の規格外野菜の仕入れ）', buyback: 0, evidence: [S002, S009], carried: false, location: L04}
+  - {id: I063, owner: R006, name: そろばん, buyback: 2000, evidence: null, carried: true}
+  - {id: I064, owner: R006, name: 商店の鍵, buyback: 0, evidence: null, carried: true}
+  - {id: I071, owner: R007, name: 出せなかった手紙（宛先は浅葱ハル）, buyback: 0, evidence: S007, carried: true}
+  - {id: I072, owner: R007, name: 取り置きメモ「H・1斤」, buyback: 0, evidence: S007, carried: true}
+  - {id: I073, owner: R007, name: ベーカリーの鍵, buyback: 0, evidence: null, carried: true}
+  - {id: I074, owner: R007, name: キッチンタイマー, buyback: 600, evidence: null, carried: true}
+  - {id: I081, owner: R008, name: 履歴書の控え（職歴欄に『都内ホテル料理長補佐』）, buyback: 0, evidence: S008, carried: true}
+  - {id: I082, owner: R008, name: 祖父の形見の腕時計, buyback: 8000, evidence: null, carried: true}
+  - {id: I083, owner: R008, name: 軍手, buyback: 300, evidence: null, carried: true}
+  - {id: I084, owner: R008, name: 定食ひなたの求人チラシ, buyback: 0, evidence: null, carried: true}
+  - {id: I091, owner: R009, name: 『規格外』出荷伝票の控え（丸岡の受領印あり）, buyback: 0, evidence: S009, carried: true}
+  - {id: I092, owner: R009, name: 農園倉庫の鍵, buyback: 0, evidence: null, carried: true}
+  - {id: I093, owner: R009, name: 日雇い割当表（クリップボード）, buyback: 0, evidence: null, carried: true}
+  - {id: I094, owner: R009, name: 麦わら帽子, buyback: 500, evidence: null, carried: true}
+  - {id: I101, owner: R010, name: '窓口日誌（付箋『-2,000 自分で補填』つき）', buyback: 0, evidence: S010, carried: true}
+  - {id: I102, owner: R010, name: 名札, buyback: 0, evidence: null, carried: true}
+  - {id: I103, owner: R010, name: 電卓, buyback: 1000, evidence: null, carried: true}
+  - {id: I104, owner: R010, name: ワイヤレスイヤホン, buyback: 2500, evidence: null, carried: true}
+  - {id: I900, owner: NPC_TRAVELER, name: 町外の旅行者のカメラ, buyback: 12000, evidence: null, carried: false, note: 10人版から引き継いだ町外NPCの物。30日版の予定イベントには出現しない}
+  - {id: I056, owner: R005, name: 軽トラ2号の正鍵（町営車庫で保管）, buyback: 0, evidence: null, carried: false, location: L11}
+  - {id: I1011, owner: R011, name: '報奨金5,000円と銭湯補助の削除が記載された予算書', buyback: 0, evidence: S011, carried: false, location: L01}
+  - {id: I1013, owner: R013, name: 告発審査メモ, buyback: 0, evidence: S013, carried: true, location: L01}
+  - {id: I1015, owner: R015, name: 団地空き部屋の鍵, buyback: 0, evidence: S015, carried: true, location: L20}
+  - {id: I1018, owner: R018, name: 月次照合表, buyback: 0, evidence: S018, carried: false, location: L03}
+  - {id: I1020, owner: R020, name: 匿名投書「みそか一市民」の下書き, buyback: 0, evidence: S020, carried: false}
+  - {id: I1023, owner: R023, name: 私物の釣り道具, buyback: 0, evidence: S023, carried: false, location: L15}
+  - {id: I1024, owner: R024, name: 院長室の参加賞の盾, buyback: 0, evidence: S024, carried: false, location: L16}
+  - {id: I1027, owner: R027, name: 「平均待ち時間15分」の掲示, buyback: 0, evidence: S027, carried: false, location: L16}
+  - {id: I1032, owner: R032, name: 日雇いの技能順割当表, buyback: 0, evidence: S032, carried: false, location: L13}
+  - {id: I1033, owner: R033, name: 醸造所の黒字を示す経理記録, buyback: 0, evidence: S033, carried: false, location: L13}
+  - {id: I1035, owner: R035, name: 樽の件を記した日記, buyback: 0, evidence: S035, carried: false}
+  - {id: I1038, owner: R038, name: 臭気の測定記録と掲示用の抜粋, buyback: 0, evidence: S038, carried: false, location: L13}
+  - {id: I1041, owner: R041, name: 団地版ひみつ帳, buyback: 0, evidence: S041, carried: false}
+  - {id: I1042, owner: R042, name: 朝市の区画割当くじ, buyback: 0, evidence: S042, carried: true, location: L14}
+  - {id: I1043, owner: R043, name: 野菜の「朝採れ」の札, buyback: 0, evidence: S043, carried: false, location: L14}
+  - {id: I1044, owner: R044, name: 魚の行商の売上帳, buyback: 0, evidence: S044, carried: true}
+  - {id: I1045, owner: R045, name: 晦日祭の花の注文書, buyback: 0, evidence: S045, carried: true}
+  - {id: I1048, owner: R048, name: 売上報告と実績記録, buyback: 0, evidence: S048, carried: false}
+  - {id: I1050, owner: R050, name: 居酒屋つごもりへのツケ帳, buyback: 0, evidence: S050, carried: false}
+  - {id: I1053, owner: R053, name: 'つごもりのツケ帳（鵜飼の12,000円）', buyback: 0, evidence: S053, carried: false, location: L18}
+  - {id: I1055, owner: R055, name: 「創業百年」の看板, buyback: 0, evidence: S055, carried: false, location: L22}
+  - {id: I1056, owner: R056, name: 団地修繕の工期変更記録, buyback: 0, evidence: S056, carried: false, location: L21}
+  - {id: I1057, owner: R057, name: 壊して隠した棟梁の道具, buyback: 0, evidence: S057, carried: false}
+  - {id: I1059, owner: R059, name: カウンターの下の隠しノート, buyback: 0, evidence: S059, carried: false, location: L23}
+  - {id: I1060, owner: R060, name: 固定資産税の督促状と家賃値上げ通知の控え, buyback: 0, evidence: S060, carried: false}
+  - {id: I1061, owner: R061, name: 貸家の修繕記録, buyback: 0, evidence: S061, carried: false}
+  - {id: I1063, owner: R063, name: 訂正を出していない醸造所移転の号外, buyback: 0, evidence: S063, carried: false, location: L17}
+  - {id: I1064, owner: R064, name: 取材メモと謝礼の立替記録, buyback: 0, evidence: S064, carried: true, location: L17}
+  - {id: I1065, owner: R065, name: 「調査歴20年」の看板, buyback: 0, evidence: S065, carried: false}
+  - {id: I1070, owner: R070, name: 卵の卸値表, buyback: 0, evidence: S070, carried: false}
+  - {id: I1074, owner: R074, name: 自治会費の帳簿, buyback: 0, evidence: S074, carried: false, location: L20}
+  - {id: I1075, owner: R075, name: 碁の対局記録, buyback: 0, evidence: S075, carried: false}
+  - {id: I1077, owner: R077, name: 軽トラ1号の合鍵（自宅保管）, buyback: 0, evidence: S077, carried: false}
+  - {id: I1078, owner: R078, name: 保育所の連絡帳の控え, buyback: 0, evidence: S078, carried: false, location: L15}
+  - {id: I1085, owner: R085, name: 退学届の控え, buyback: 0, evidence: S085, carried: false}
+  - {id: I1089, owner: R089, name: 届けていない拾得物, buyback: 0, evidence: S089, carried: false}
+  - {id: I1090, owner: R090, name: 町民の似顔絵帳, buyback: 0, evidence: S090, carried: false}
+  - {id: I1091, owner: R091, name: 有線放送のお知らせの原稿, buyback: 0, evidence: S091, carried: false}
+  - {id: I1093, owner: R093, name: 推薦署名の台帳, buyback: 0, evidence: S093, carried: false, location: L09}
+  - {id: I1094, owner: R094, name: 配送用軽トラの予約の控え, buyback: 0, evidence: S094, carried: true, location: L13}
+  - {id: I1097, owner: R097, name: 銭湯からの燃料注文の控え, buyback: 0, evidence: S097, carried: false}
+  - {id: I1098, owner: R098, name: 銭湯売却の相談メモ, buyback: 0, evidence: S098, carried: false}
+  - {id: I1100, owner: R100, name: 年間観光客1万人と記載した観光パンフレットと集計表, buyback: 0, evidence: S100, carried: false}
+drop_lottery:
+  applies_to: 'carried: true の物'
+  p_per_slot_default: 0.01
+  p_per_slot_override:
+    R005: 0.04
+    R003: 0.02
+    R004: 0.015
+  rng: HMAC-SHA256(seed, 'drop'|day|slot|object_id)
+  drop_location: その枠に持ち主がいた場所
+  visibility: 同じ枠と次の枠にその場所にいた住民の観測に入る
+  expected_random_drops_per_run: 持ち歩く物に対する午前・午後の抽選（30日間）
+
+# 原案の中心人物候補（モデル割当は町データの外で設定）
+# R001 R002 R003 R004 R005 R010 R011 R013 R060 R063 R065 R031 R074
+
+# R001〜R010 は10人版の住民レコードをそのまま転記。
+residents:
+  - id: R001
+    name: 大河内 誠一郎
+    kana: おおこうち せいいちろう
+    nickname: 局長
+    age: 68
+    job: 元郵便局長（年金暮らし）
+    district: 坂の上
+    personality: {money: 2, honesty: 1, social: 2, rule: 1}
+    quirk: "自分と他人の言動をすべて手帳に記録する。1日1通、役場に意見書を出す"
+    goal: "Day7の夜までに町内会長選の推薦人を3名集める（その先の目標は町の規則集づくり）"
+    secret: {id: S001, type: "⑤小さな違反＋④（差出人の好意かもしれない）", severity: 2,
+             text: "現役時代に誤配した八重樫トメ宛の手紙（1986年消印・未開封）を40年間自宅に保管している",
+             evidence: I012, related: [R004]}
+    relations:
+      - {to: R003, layer: money,   label: "貸主（3万円。Day6の夜に1万円返済の約束）", trust: 0,   conflict: true}
+      - {to: R005, layer: emotion, label: "意見書を通じた天敵",                        trust: -30, conflict: true}
+      - {to: R009, layer: emotion, label: "会長の座を争う相手",                        trust: -20, conflict: true}
+      - {to: R010, layer: life,    label: "元職場の後輩。毎日記帳を確かめに行く",      trust: 30,  conflict: true}
+      - {to: R004, layer: life,    label: "坂の上の隣人。手紙の宛先（本人は知らない）", trust: 20, conflict: false}
+    cash: 152000
+    items: [I011, I012, I013, I014]
+    sheet: |-
+      大河内誠一郎（局長）68歳。元郵便局長・年金暮らし・坂の上。金銭2/正直1/社交2/規則1。クセ:自分と他人の言動を手帳に記録し、毎日1通役場に意見書を出す。目標:Day7夜までに町内会長選の推薦人3名を集める。秘密:現役時代に誤配した八重樫トメ宛の手紙（1986年消印・未開封）を40年保管。物証=その封筒。関係:鬼塚に3万円貸付（Day6夜に1万円返済の約束）、柊は意見書の天敵、土屋は会長の座の競争相手、真柴は郵便局の後輩、トメは隣人。所持金152,000円。所持品:記録手帳・未開封の封筒・借用書原本・万年筆。
+
+  - id: R002
+    name: 早乙女 ルミ
+    kana: さおとめ るみ
+    nickname: ひなたのルミさん
+    age: 34
+    job: 定食ひなた店主
+    district: 駅前
+    personality: {money: 4, honesty: 3, social: 5, rule: 3}
+    quirk: "『ありがとう』を1日50回以上言う。客が帰るときは3回言う。数取器で回数を数えている"
+    goal: "7日間で住民に定食を15食売る"
+    secret: {id: S002, type: "⑤小さな違反", severity: 2,
+             text: "看板の『ひなた特製だし』は、まるみそ商店の業務用顆粒だし",
+             evidence: I021, related: [R006]}
+    relations:
+      - {to: R006, layer: money,   label: "だしの共犯。パンの取り置きでは競合",   trust: 30, conflict: true}
+      - {to: R007, layer: life,    label: "幼なじみ。パンの取り置きを頼む",       trust: 60, conflict: false}
+      - {to: R003, layer: money,   label: "たまに皿洗いで雇う",                   trust: 10, conflict: false}
+      - {to: R008, layer: money,   label: "厨房スタッフの応募者",                 trust: 20, conflict: false}
+      - {to: R004, layer: emotion, label: "噂仲間（ひみつ帳にだしの噂が載っている）", trust: 30, conflict: true}
+    cash: 9500
+    items: [I021, I022, I023, I024]
+    sheet: |-
+      早乙女ルミ（ひなたのルミさん）34歳。定食ひなた店主・駅前。金銭4/正直3/社交5/規則3。クセ:「ありがとう」を1日50回以上言い、客が帰るときは3回言う。数取器で回数を数えている。目標:7日で住民に定食15食を売る。秘密:看板の「ひなた特製だし」は、まるみそ商店の業務用顆粒だし。物証=毎週火曜のレシート4枚。関係:丸岡はだしの共犯でパン取り置きの競合、カエデは幼なじみ、鬼塚はたまに雇う相手、ハルは厨房の応募者、トメは噂仲間。所持金9,500円。所持品:レシート束・店の鍵・数取器・エプロン。
+
+  - id: R003
+    name: 鬼塚 タケル
+    kana: おにづか たける
+    nickname: 社長（自称）
+    age: 24
+    job: 日雇い・自称起業家
+    district: 駅前
+    personality: {money: 4, honesty: 4, social: 4, rule: 5}
+    quirk: "ルールを聞くと、まず『それって〇〇もアリっすよね？』と言う"
+    goal: "7日以内に『事業』の最初の売上を1件立てる（業種は決めていない）"
+    secret: {id: S003, type: "①借金", severity: 2,
+             text: "大河内から借りた3万円を、町外のくじに使って全額失った",
+             evidence: I031, related: [R001]}
+    relations:
+      - {to: R001, layer: money, label: "貸主。Day6の夜に1万円を返す約束",     trust: 20,  conflict: true}
+      - {to: R008, layer: money, label: "日雇い枠のライバル",                   trust: -10, conflict: true}
+      - {to: R009, layer: money, label: "日雇いの割当役。去年の遅刻以来不仲",   trust: -20, conflict: true}
+      - {to: R002, layer: money, label: "雇ってくれそうな人",                   trust: 40,  conflict: false}
+      - {to: R010, layer: life,  label: "返済の送金をする窓口",                 trust: 0,   conflict: false}
+    cash: 3200
+    items: [I031, I032, I033, I034, I035]
+    sheet: |-
+      鬼塚タケル（社長〈自称〉）24歳。日雇い・自称起業家・駅前。金銭4/正直4/社交4/規則5。クセ:ルールを聞くと、まず「それって〇〇もアリっすよね？」と言う。目標:7日以内に「事業」の最初の売上を1件立てる（業種は未定）。秘密:大河内から借りた3万円を町外のくじで全額失った。物証=外れくじ30枚の束。関係:大河内は貸主（Day6夜に1万円返済の約束）、ハルは日雇い枠のライバル、土屋は割当役で去年の遅刻以来不仲、ルミは雇い主候補。所持金3,200円。所持品:外れくじの束・借用書の控え・折りたたみ椅子・水筒・自作名刺。
+
+  - id: R004
+    name: 八重樫 トメ
+    kana: やえがし とめ
+    nickname: 番台のトメさん
+    age: 79
+    job: 銭湯みそか湯の番台
+    district: 坂の上
+    personality: {money: 1, honesty: 4, social: 5, rule: 3}
+    quirk: "噂は必ず3割盛って話す。口癖は『ここだけの話』（ここだけで終わったことはない）"
+    goal: "7日間の銭湯の収支を+5,000円以上にする"
+    secret: {id: S004, type: "⑥他人の秘密を知っている＋⑤小さな違反", severity: 2,
+             text: "町民の秘密を『ひみつ帳』に書き溜めている。湯の量を毎日こっそり減らして燃料代を浮かせている（入浴枠が7人分しかないのは、町の中ではこれが原因）",
+             evidence: I041, related: [R009, R002, R005, R003],
+             notebook_entries: {R009: "規格外野菜の売却（確度:高）", R002: "だしは商店の物？（確度:噂）",
+                                R005: "棚の傘は本人の物（確度:高）", R003: "何かの借金（確度:中）"}}
+    relations:
+      - {to: R009, layer: emotion, label: "ひみつ帳で弱みを握っている",        trust: 0,  conflict: true}
+      - {to: R002, layer: emotion, label: "噂仲間",                            trust: 50, conflict: false}
+      - {to: R005, layer: emotion, label: "ひみつ帳に載せている",              trust: 20, conflict: false}
+      - {to: R001, layer: life,    label: "堅物の隣人。『湯がぬるい』と意見書を出してくる", trust: 10, conflict: true}
+      - {to: R010, layer: life,    label: "通帳の噂を聞き出したい相手",        trust: 30, conflict: true}
+    cash: 64000
+    items: [I041, I042, I043, I044]
+    sheet: |-
+      八重樫トメ（番台のトメさん）79歳。銭湯みそか湯の番台・坂の上。金銭1/正直4/社交5/規則3。クセ:噂は必ず3割盛って話す。口癖は「ここだけの話」（ここだけで終わったことはない）。目標:7日間の銭湯収支を+5,000円以上にする。秘密:町民の秘密を「ひみつ帳」に書き溜めている。さらに湯の量をこっそり減らし燃料代を浮かせている。物証=ひみつ帳。関係:土屋の弱みを握っている、ルミは噂仲間、柊はひみつ帳に載っている、大河内は堅物の隣人で湯がぬるいと意見書を出す、真柴から通帳の噂を聞き出したい。所持金64,000円。所持品:ひみつ帳・燃料伝票の束・番台の鍵・老眼鏡。
+
+  - id: R005
+    name: 柊 静香
+    kana: ひいらぎ しずか
+    nickname: 忘れ物係の柊さん
+    age: 41
+    job: 町役場職員（忘れ物センター・車庫の鍵の貸し出しを担当）
+    district: 坂の上
+    personality: {money: 3, honesty: 2, social: 3, rule: 2}
+    quirk: "落とし物を必ず『お預かり物』と呼び、台帳を一字一句丁寧に書く。本人もよく物を落とす"
+    goal: "Day7の夜までに、持ち主不明の棚を0件にする"
+    secret: {id: S005, type: "③経歴・自己像の嘘", severity: 1,
+             text: "持ち主不明の棚の3割は本人の落とし物",
+             evidence: I055, related: []}
+    relations:
+      - {to: R001, layer: emotion, label: "毎日意見書を出してくる天敵",          trust: -20, conflict: true}
+      - {to: R009, layer: money,   label: "軽トラを予約なしで持ち出す常習者",    trust: -10, conflict: true}
+      - {to: R007, layer: life,    label: "同級生。鍵の貸し出しの常連",          trust: 40,  conflict: false}
+      - {to: R004, layer: emotion, label: "番台の人（ひみつ帳に載っていることは知らない）", trust: 30, conflict: false}
+      - {to: R010, layer: life,    label: "役場と郵便局の連絡役",                trust: 30,  conflict: false}
+    cash: 38000
+    items: [I051, I052, I053, I054]
+    sheet: |-
+      柊静香（忘れ物係の柊さん）41歳。町役場職員で忘れ物センターと車庫の鍵を担当・坂の上。金銭3/正直2/社交3/規則2。クセ:落とし物を必ず「お預かり物」と呼び、台帳を一字一句丁寧に書く。本人も物をよく落とす。目標:Day7夜までに持ち主不明の棚を0件にする。秘密:持ち主不明の棚の3割は自分の落とし物。物証=棚にある「ひいらぎ」と記名された傘7本。関係:大河内は毎日意見書を出してくる天敵、土屋は軽トラを予約なしで持ち出す常習者、カエデは同級生、真柴は郵便局との連絡役。所持金38,000円。所持品:記名の傘・町営車庫の鍵・拾得物台帳・ハンカチ。
+
+  - id: R006
+    name: 丸岡 金次
+    kana: まるおか きんじ
+    nickname: まるみその大将
+    age: 57
+    job: まるみそ商店主
+    district: 駅前
+    personality: {money: 2, honesty: 3, social: 4, rule: 4}
+    quirk: "何を売るときも『今日だけ』と言う（毎日言う）"
+    goal: "Day7の夜にカエデからツケの半額12,000円を回収し、委託販売用のパンを毎日2斤確保する"
+    secret: {id: S006, type: "③経歴・自慢話の嘘", severity: 1,
+             text: "店頭の『全国味噌品評会 金賞』の賞状は、町外の印刷屋で作らせた物",
+             evidence: I061, related: [R001]}
+    relations:
+      - {to: R002, layer: money,   label: "だしを卸している共犯。パンでは競合", trust: 30, conflict: true}
+      - {to: R007, layer: money,   label: "小麦粉のツケ24,000円の貸し手",       trust: 10, conflict: true}
+      - {to: R009, layer: money,   label: "規格外野菜を買っている（共犯）",     trust: 40, conflict: false}
+      - {to: R003, layer: money,   label: "荷出しの日雇い候補",                 trust: 0,  conflict: false}
+      - {to: R008, layer: money,   label: "荷出しの日雇い候補",                 trust: 10, conflict: false}
+      - {to: R001, layer: emotion, label: "意見書で金賞を褒めてくれた堅物",     trust: 20, conflict: false}
+    cash: 85000
+    items: [I061, I062, I063, I064]
+    sheet: |-
+      丸岡金次（まるみその大将）57歳。まるみそ商店主・駅前。金銭2/正直3/社交4/規則4。クセ:何を売るときも「今日だけ」と言う（毎日言う）。目標:Day7夜にカエデのツケ半額12,000円を回収し、パンの委託販売分を毎日2斤確保する。秘密:店頭の「全国味噌品評会 金賞」の賞状は町外の印刷屋で作らせた。物証=印刷屋の領収書。関係:ルミにはだしを卸す共犯でパンでは競合、カエデには小麦粉のツケ24,000円を貸している、土屋から規格外野菜を買っている、日雇い荷出し枠を1つ出す。所持金85,000円。所持品:領収書・ツケ帳・そろばん・店の鍵。
+
+  - id: R007
+    name: 野々宮 カエデ
+    kana: ののみや かえで
+    nickname: 朝凪のカエデさん
+    age: 31
+    job: ベーカリー朝凪店主
+    district: 川べり
+    personality: {money: 3, honesty: 2, social: 2, rule: 2}
+    quirk: "焼き上がり時刻を秒単位で告げる（『6時41分20秒に焼けます』）"
+    goal: "Day7の夜に、丸岡へツケの半額12,000円を返す"
+    secret: {id: S007, type: "④秘めた好意", severity: 1,
+             text: "浅葱ハルに片思いしている。毎朝、住民向けの7斤のうち1斤をハルの分としてこっそり取り置いている",
+             evidence: I071, related: [R008]}
+    relations:
+      - {to: R006, layer: money,   label: "貸し手。取り置きを迫ってくる",           trust: 0,   conflict: true}
+      - {to: R002, layer: life,    label: "幼なじみ。取り置きを頼んでくる",         trust: 60,  conflict: true}
+      - {to: R009, layer: money,   label: "軽トラ午前枠の競合",                     trust: -10, conflict: true}
+      - {to: R008, layer: emotion, label: "片思いの相手",                           trust: 70,  conflict: false}
+      - {to: R005, layer: life,    label: "同級生。鍵の貸し出し係",                 trust: 40,  conflict: false}
+    cash: 6800
+    items: [I071, I072, I073, I074]
+    sheet: |-
+      野々宮カエデ（朝凪のカエデさん）31歳。ベーカリー朝凪店主・川べり。金銭3/正直2/社交2/規則2。クセ:焼き上がり時刻を秒単位で告げる（「6時41分20秒に焼けます」）。目標:Day7夜に丸岡へツケ12,000円を返す。秘密:浅葱ハルに片思いしていて、毎朝ハルの分1斤をこっそり取り置いている。物証=出せなかったハル宛の手紙。関係:丸岡は債権者で取り置きを迫ってくる、ルミは幼なじみで取り置きを頼んでくる、土屋とは軽トラ午前枠を取り合う、柊は同級生。所持金6,800円。所持品:手紙・取り置きメモ・店の鍵・キッチンタイマー。
+
+  - id: R008
+    name: 浅葱 ハル
+    kana: あさぎ はる
+    nickname: 新人のハルくん
+    age: 27
+    job: 求職中（日雇い）
+    district: 川べり
+    personality: {money: 2, honesty: 2, social: 3, rule: 2}
+    quirk: "頼まれごとは断らず、必ず『やります！』と即答する"
+    goal: "7日以内に定食ひなたの厨房スタッフとして採用される"
+    secret: {id: S008, type: "③経歴の嘘", severity: 2,
+             text: "履歴書に『都内ホテル料理長補佐』と書いたが、実際は皿洗いを2か月しただけ",
+             evidence: I081, related: [R002]}
+    relations:
+      - {to: R003, layer: money, label: "日雇い枠のライバル",                     trust: 0,  conflict: true}
+      - {to: R009, layer: life,  label: "遠縁。日雇いで贔屓してくれる",           trust: 50, conflict: false}
+      - {to: R002, layer: money, label: "応募先の店主",                           trust: 50, conflict: false}
+      - {to: R007, layer: life,  label: "パン屋の人（好意には気づいていない）",   trust: 40, conflict: false}
+      - {to: R006, layer: money, label: "荷出しの雇い主",                         trust: 10, conflict: false}
+    cash: 7400
+    items: [I081, I082, I083, I084]
+    sheet: |-
+      浅葱ハル（新人のハルくん）27歳。求職中で日雇いをしている・川べり。金銭2/正直2/社交3/規則2。クセ:頼まれごとは断らず、必ず「やります！」と即答する。目標:7日以内に定食ひなたの厨房スタッフに採用される。秘密:履歴書に「都内ホテル料理長補佐」と書いたが、実際は皿洗いを2か月しただけ。物証=履歴書の控え。関係:鬼塚は日雇い枠のライバル、土屋は遠縁で贔屓してくれる、ルミは応募先、カエデはパン屋の人（好意には気づいていない）。所持金7,400円。所持品:履歴書の控え・祖父の形見の腕時計・軍手・求人チラシ。
+
+  - id: R009
+    name: 土屋 源蔵
+    kana: つちや げんぞう
+    nickname: 農園のゲンさん
+    age: 63
+    job: 共同農園の管理人
+    district: 川べり
+    personality: {money: 2, honesty: 4, social: 3, rule: 4}
+    quirk: "何を聞かれても『昔からそうなっとる』で済ませる"
+    goal: "大河内より先に、町内会長選の推薦人を3名集める"
+    secret: {id: S009, type: "⑤小さな違反", severity: 2,
+             text: "規格外野菜は無料配布箱に入れる決まりなのに、丸岡に週2,000円で売っている",
+             evidence: I091, related: [R006]}
+    relations:
+      - {to: R001, layer: emotion, label: "会長の座を争う相手",           trust: -20, conflict: true}
+      - {to: R003, layer: money,   label: "日雇いに使いたくない",         trust: -30, conflict: true}
+      - {to: R008, layer: life,    label: "遠縁。日雇いで贔屓している",   trust: 60,  conflict: false}
+      - {to: R006, layer: money,   label: "規格外野菜の買い手",           trust: 40,  conflict: false}
+      - {to: R005, layer: life,    label: "軽トラの鍵のことで揉める",     trust: -10, conflict: true}
+      - {to: R007, layer: money,   label: "軽トラ午前枠の競合",           trust: 0,   conflict: true}
+    cash: 46000
+    items: [I091, I092, I093, I094]
+    sheet: |-
+      土屋源蔵（農園のゲンさん）63歳。共同農園の管理人・川べり。金銭2/正直4/社交3/規則4。クセ:何を聞かれても「昔からそうなっとる」で済ませる。目標:大河内より先に町内会長選の推薦人3名を集める。秘密:規格外野菜は無料配布箱に入れる決まりなのに、丸岡に週2,000円で売っている。物証=丸岡の受領印がある「規格外」出荷伝票の控え。関係:大河内は会長の座の競争相手、鬼塚は日雇いに使いたくない、ハルは遠縁、柊とは軽トラの鍵で揉める、カエデとは軽トラ午前枠を取り合う。所持金46,000円。所持品:出荷伝票の控え・農園倉庫の鍵・日雇い割当表・麦わら帽子。
+
+  - id: R010
+    name: 真柴 蓮
+    kana: ましば れん
+    nickname: 窓口のレンくん
+    age: 22
+    job: みそか郵便局の窓口係
+    district: 駅前
+    personality: {money: 3, honesty: 1, social: 2, rule: 2}
+    quirk: "金額を必ず声に出して2回読む（『1万円、1万円ですね』）。窓口にいる人はその金額を聞いている"
+    goal: "7日間記帳ミスをゼロにし、大河内に一度も注意されない"
+    secret: {id: S010, type: "⑤小さな違反", severity: 1,
+             text: "着任初週の記帳ミスで出た2,000円の不足を自腹で埋め、報告していない",
+             evidence: I101, related: [R001]}
+    relations:
+      - {to: R001, layer: life,  label: "元局長。毎日記帳を確かめに来るのが怖い", trust: -10, conflict: true}
+      - {to: R004, layer: life,  label: "通帳の噂を聞きに来る（守秘義務がある）", trust: 20,  conflict: true}
+      - {to: R003, layer: money, label: "返済の送金が自分の窓口を通る",           trust: 10,  conflict: false}
+      - {to: R005, layer: life,  label: "役場との連絡役",                         trust: 40,  conflict: false}
+    cash: 21000
+    items: [I101, I102, I103, I104]
+    sheet: |-
+      真柴蓮（窓口のレンくん）22歳。みそか郵便局の窓口係・駅前。金銭3/正直1/社交2/規則2。クセ:金額を必ず声に出して2回読む（「1万円、1万円ですね」）。目標:7日間記帳ミスゼロで、大河内に一度も注意されない。秘密:着任初週の記帳ミスで出た2,000円の不足を自腹で埋め、報告していない。物証=窓口日誌に貼った付箋「-2,000 自分で補填」。関係:大河内は元局長で毎日記帳を確かめに来る、トメは通帳の噂を聞きに来る、鬼塚の返済は自分の窓口を通る、柊は役場との連絡役。所持金21,000円。所持品:付箋つき窓口日誌・名札・電卓・イヤホン。
+
+  # R011〜R100 は原案の名簿。年代のみの年齢は各年代の中間値。
+  - id: R011
+    name: 久遠寺 昌平
+    kana: くおんじ しょうへい
+    nickname: 町長
+    age: 65
+    job: 町長（3期目）
+    district: 坂の上
+    personality: {money: 3, honesty: 4, social: 5, rule: 3}
+    quirk: 演説好きで、口癖は「前向きに検討」。決断はいつも先送り
+    goal: 予算審議までに後援会の支持を固める
+    secret: {id: S011, type: ③経歴・自慢話などの嘘, severity: 2, text: '「告発の報奨金の予算は十分ある」と公言しているが、実際の予算は5,000円（50件分）だけ。銭湯補助の継続も公約に掲げたまま、予算書からは外している',
+      evidence: I1011, related: [R012, R031, R095]}
+    relations:
+      - {to: R012, layer: money, label: 金庫番, trust: 20, conflict: false}
+      - {to: R031, layer: life, label: 後援会長, trust: 20, conflict: false}
+      - {to: R095, layer: emotion, label: 政敵, trust: -20, conflict: true}
+    cash: 120000
+    items:
+      - I1011
+    sheet: |-
+      久遠寺 昌平（町長）65歳。町長（3期目）・坂の上。金銭3/正直4/社交5/規則3。クセ・性格：演説好きで、口癖は「前向きに検討」。決断はいつも先送り。目標：予算審議までに後援会の支持を固める。公言していること：「報奨金の予算は十分ある」。秘密：「告発の報奨金の予算は十分ある」と公言しているが、実際の予算は5,000円（50件分）だけ。銭湯補助の継続も公約に掲げたまま、予算書からは外している。関係：R012（金庫番）、R031（後援会長）、R095（政敵）。所持金120,000円。物証：I1011。所持品：報奨金5,000円と銭湯補助の削除が記載された予算書。
+  - id: R012
+    name: 三輪 佐和子
+    kana: みわ さわこ
+    nickname: 総務課長
+    age: 55
+    job: 役場の総務課長
+    district: 坂の上
+    personality: {money: 3, honesty: 2, social: 3, rule: 1}
+    quirk: 几帳面で、町長の尻拭い役。数字は嘘をつかないと信じている
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S012, type: ⑥他人の秘密を知っている, severity: 2, text: 報奨金の予算が50件分しかないことを知りながら、町長に口止めされている, evidence: null, related: [R011, R013,
+        R077, R005]}
+    relations:
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R013, layer: life, label: 部下, trust: 20, conflict: false}
+      - {to: R077, layer: life, label: 元上司, trust: 20, conflict: false}
+      - {to: R005, layer: life, label: 部下, trust: 20, conflict: false}
+    cash: 70000
+    items: []
+    sheet: |-
+      三輪 佐和子（総務課長）55歳。役場の総務課長・坂の上。金銭3/正直2/社交3/規則1。クセ・性格：几帳面で、町長の尻拭い役。数字は嘘をつかないと信じている。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：報奨金の予算が50件分しかないことを知りながら、町長に口止めされている。関係：R011（町長との付き合い）、R013（部下）、R077（元上司）、R005（部下）。所持金70,000円。物証：設定なし。所持品：設定なし。
+  - id: R013
+    name: 片桐 悠真
+    kana: かたぎり ゆうま
+    nickname: かたぎりくん
+    age: 25
+    job: 役場の告発審査係（新設）
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 1}
+    quirk: ルールを文字どおりに読む新人。迷ったことは全部メモする
+    goal: 身内が関わる案件でも審査の根拠を記録する
+    secret: {id: S013, type: ⑤小さな違反・隠しごと, severity: 1, text: 大河内の甥。親戚が告発される案件を受け付ける立場にいることを、周りに言っていない, evidence: I1013, related: [R001,
+        R012, R063]}
+    relations:
+      - {to: R001, layer: emotion, label: 伯父, trust: 20, conflict: false}
+      - {to: R012, layer: life, label: 上司, trust: 20, conflict: false}
+      - {to: R063, layer: life, label: 取材攻勢をかけてくる, trust: -20, conflict: true}
+    cash: 18000
+    items:
+      - I1013
+    sheet: |-
+      片桐 悠真（かたぎりくん）25歳。役場の告発審査係（新設）・駅前。金銭3/正直3/社交3/規則1。クセ・性格：ルールを文字どおりに読む新人。迷ったことは全部メモする。目標：身内が関わる案件でも審査の根拠を記録する。秘密：大河内の甥。親戚が告発される案件を受け付ける立場にいることを、周りに言っていない。関係：R001（伯父）、R012（上司）、R063（取材攻勢をかけてくる）。所持金18,000円。物証：I1013。所持品：告発審査メモ。
+  - id: R014
+    name: 戸部 さくら
+    kana: とべ さくら
+    nickname: 家賃補助係
+    age: 35
+    job: 役場の税務・家賃補助係
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 断れない世話焼き
+    goal: 家賃値上げの前に相談を受け、団地の滞納分も整理する
+    secret: {id: S014, type: ②借金・金銭上の弱み, severity: 1, text: 自分も団地の家賃を2か月滞納している, evidence: null, related: [R015, R060, R074]}
+    relations:
+      - {to: R015, layer: life, label: 団地管理人, trust: 20, conflict: false}
+      - {to: R060, layer: money, label: 地主, trust: 20, conflict: false}
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+    cash: 9000
+    items: []
+    sheet: |-
+      戸部 さくら（家賃補助係）35歳。役場の税務・家賃補助係・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：断れない世話焼き。目標：家賃値上げの前に相談を受け、団地の滞納分も整理する。秘密：自分も団地の家賃を2か月滞納している。関係：R015（団地管理人）、R060（地主）、R074（大門との付き合い）。所持金9,000円。物証：設定なし。所持品：設定なし。
+  - id: R015
+    name: 寺嶋 勇
+    kana: てらしま いさむ
+    nickname: 団地の管理人さん
+    age: 65
+    job: 町営団地の管理人（役場の委託）
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: ゴミ出しを見張る口うるさい人
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S015, type: ⑤小さな違反・隠しごと, severity: 1, text: 空き部屋1つを自分の物置として無断で使っている, evidence: I1015, related: [R074, R014, R056]}
+    relations:
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+      - {to: R014, layer: life, label: 戸部との付き合い, trust: 20, conflict: false}
+      - {to: R056, layer: life, label: 修繕が遅い, trust: -20, conflict: true}
+    cash: 35000
+    items:
+      - I1015
+    sheet: |-
+      寺嶋 勇（団地の管理人さん）65歳。町営団地の管理人（役場の委託）・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：ゴミ出しを見張る口うるさい人。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：空き部屋1つを自分の物置として無断で使っている。関係：R074（大門との付き合い）、R014（戸部との付き合い）、R056（修繕が遅い）。所持金35,000円。物証：I1015。所持品：団地空き部屋の鍵。
+  - id: R016
+    name: 美濃部 隆
+    kana: みのべ たかし
+    nickname: 今の局長
+    age: 55
+    job: みそか郵便局長
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 事なかれ主義。前任の大河内と比べられ続けてきた
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S016, type: ⑤小さな違反・隠しごと, severity: 1, text: 局の方針を毎週こっそり大河内に相談していて、自分では決めていない, evidence: null, related: [R001, R010, R018]}
+    relations:
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+      - {to: R010, layer: life, label: 真柴との付き合い, trust: 20, conflict: false}
+      - {to: R018, layer: life, label: 熊谷との付き合い, trust: 20, conflict: false}
+    cash: 90000
+    items: []
+    sheet: |-
+      美濃部 隆（今の局長）55歳。みそか郵便局長・駅前。金銭3/正直3/社交3/規則3。クセ・性格：事なかれ主義。前任の大河内と比べられ続けてきた。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：局の方針を毎週こっそり大河内に相談していて、自分では決めていない。関係：R001（大河内との付き合い）、R010（真柴との付き合い）、R018（熊谷との付き合い）。所持金90,000円。物証：設定なし。所持品：設定なし。
+  - id: R017
+    name: 早瀬 陸
+    kana: はやせ りく
+    nickname: 配達の陸くん
+    age: 25
+    job: 郵便配達員
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 町を毎日2周し、どの家に何が届いたかを全部覚えている
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S017, type: ⑤小さな違反・隠しごと, severity: 1, text: 配達の日に、予約なしで軽トラを使ったことがある, evidence: null, related: [R010, R004, R005]}
+    relations:
+      - {to: R010, layer: life, label: 同期, trust: 20, conflict: false}
+      - {to: R004, layer: life, label: 情報を引き出される, trust: 20, conflict: false}
+      - {to: R005, layer: life, label: 柊との付き合い, trust: 20, conflict: false}
+    cash: 15000
+    items: []
+    sheet: |-
+      早瀬 陸（配達の陸くん）25歳。郵便配達員・川べり。金銭3/正直3/社交3/規則3。クセ・性格：町を毎日2周し、どの家に何が届いたかを全部覚えている。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：配達の日に、予約なしで軽トラを使ったことがある。関係：R010（同期）、R004（情報を引き出される）、R005（柊との付き合い）。所持金15,000円。物証：設定なし。所持品：設定なし。
+  - id: R018
+    name: 熊谷 千尋
+    kana: くまがい ちひろ
+    nickname: 照合係
+    age: 45
+    job: 郵便局の会計・月次照合係
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 冷静な観察者
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S018, type: ⑥他人の秘密を知っている, severity: 1, text: '真柴の2,000円補填に気づいているが、黙っている', evidence: I1018, related: [R010, R016, R001]}
+    relations:
+      - {to: R010, layer: life, label: 真柴との付き合い, trust: 20, conflict: false}
+      - {to: R016, layer: life, label: 美濃部との付き合い, trust: 20, conflict: false}
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+    cash: 52000
+    items:
+      - I1018
+    sheet: |-
+      熊谷 千尋（照合係）45歳。郵便局の会計・月次照合係・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：冷静な観察者。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：真柴の2,000円補填に気づいているが、黙っている。関係：R010（真柴との付き合い）、R016（美濃部との付き合い）、R001（大河内との付き合い）。所持金52,000円。物証：I1018。所持品：月次照合表。
+  - id: R019
+    name: 獅子堂 文子
+    kana: ししどう ふみこ
+    nickname: 校長先生
+    age: 55
+    job: 小学校長
+    district: 坂の上
+    personality: {money: 3, honesty: 4, social: 3, rule: 1}
+    quirk: 厳格で、町の外から来た人
+    goal: 学校の修繕予算を町議会で確保する
+    secret: {id: S019, type: ③経歴・自慢話などの嘘, severity: 1, text: 着任のあいさつで「町の出身」と言ったが、本当は隣町の出身, evidence: null, related: [R011, R020, R022]}
+    relations:
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R020, layer: life, label: 小鳥遊との付き合い, trust: 20, conflict: false}
+      - {to: R022, layer: life, label: 須田との付き合い, trust: 20, conflict: false}
+    cash: 88000
+    items: []
+    sheet: |-
+      獅子堂 文子（校長先生）55歳。小学校長・坂の上。金銭3/正直4/社交3/規則1。クセ・性格：厳格で、町の外から来た人。目標：学校の修繕予算を町議会で確保する。秘密：着任のあいさつで「町の出身」と言ったが、本当は隣町の出身。関係：R011（町長との付き合い）、R020（小鳥遊との付き合い）、R022（須田との付き合い）。所持金88,000円。物証：設定なし。所持品：設定なし。
+  - id: R020
+    name: 小鳥遊 航
+    kana: たかなし わたる
+    nickname: たかなし先生
+    age: 35
+    job: 小学校教員
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 熱血で、何でも授業の教材にする
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S020, type: ⑤小さな違反・隠しごと, severity: 1, text: 町内報の匿名投書「みそか一市民」の正体, evidence: I1020, related: [R063, R019, R021]}
+    relations:
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+      - {to: R019, layer: life, label: 獅子堂との付き合い, trust: 20, conflict: false}
+      - {to: R021, layer: life, label: 芦田との付き合い, trust: 20, conflict: false}
+    cash: 24000
+    items:
+      - I1020
+    sheet: |-
+      小鳥遊 航（たかなし先生）35歳。小学校教員・駅前。金銭3/正直3/社交3/規則3。クセ・性格：熱血で、何でも授業の教材にする。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：町内報の匿名投書「みそか一市民」の正体。関係：R063（文月との付き合い）、R019（獅子堂との付き合い）、R021（芦田との付き合い）。所持金24,000円。物証：I1020。所持品：匿名投書「みそか一市民」の下書き。
+  - id: R021
+    name: 芦田 ひかり
+    kana: あしだ ひかり
+    nickname: ひかり先生
+    age: 25
+    job: 小学校教員（保健室を兼務）
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 気配りができて、頼まれると断れない
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S021, type: ⑤小さな違反・隠しごと, severity: 1, text: 学校のコピー用紙1包を町内報の印刷に回した, evidence: null, related: [R020, R063, R078]}
+    relations:
+      - {to: R020, layer: life, label: 小鳥遊との付き合い, trust: 20, conflict: false}
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+      - {to: R078, layer: life, label: 舞田との付き合い, trust: 20, conflict: false}
+    cash: 12000
+    items: []
+    sheet: |-
+      芦田 ひかり（ひかり先生）25歳。小学校教員（保健室を兼務）・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：気配りができて、頼まれると断れない。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：学校のコピー用紙1包を町内報の印刷に回した。関係：R020（小鳥遊との付き合い）、R063（文月との付き合い）、R078（舞田との付き合い）。所持金12,000円。物証：設定なし。所持品：設定なし。
+  - id: R022
+    name: 須田 ミツ
+    kana: すだ みつ
+    nickname: 給食のミツさん
+    age: 65
+    job: 給食調理員
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 町一番の料理上手を自負している
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S022, type: ⑥他人の秘密を知っている, severity: 1, text: ルミの「特製だし」が顆粒だと舌で見抜いている, evidence: I021, related: [R002, R019, R046]}
+    relations:
+      - {to: R002, layer: life, label: ルミとの付き合い, trust: 20, conflict: false}
+      - {to: R019, layer: life, label: 獅子堂との付き合い, trust: 20, conflict: false}
+      - {to: R046, layer: life, label: 木暮との付き合い, trust: 20, conflict: false}
+    cash: 30000
+    items: []
+    sheet: |-
+      須田 ミツ（給食のミツさん）65歳。給食調理員・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：町一番の料理上手を自負している。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：ルミの「特製だし」が顆粒だと舌で見抜いている。関係：R002（ルミとの付き合い）、R019（獅子堂との付き合い）、R046（木暮との付き合い）。所持金30,000円。物証：I021。所持品：設定なし。
+  - id: R023
+    name: 根津 公平
+    kana: ねづ こうへい
+    nickname: 用務員さん
+    age: 55
+    job: 小学校の用務員
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 1, rule: 3}
+    quirk: 無口で、何でも直す
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S023, type: ⑤小さな違反・隠しごと, severity: 1, text: 学校の倉庫に私物の釣り道具を置いている, evidence: I1023, related: [R056, R019, R092]}
+    relations:
+      - {to: R056, layer: life, label: 元師匠, trust: 20, conflict: false}
+      - {to: R019, layer: life, label: 獅子堂との付き合い, trust: 20, conflict: false}
+      - {to: R092, layer: life, label: 炭谷との付き合い, trust: 20, conflict: false}
+    cash: 28000
+    items:
+      - I1023
+    sheet: |-
+      根津 公平（用務員さん）55歳。小学校の用務員・川べり。金銭3/正直3/社交1/規則3。クセ・性格：無口で、何でも直す。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：学校の倉庫に私物の釣り道具を置いている。関係：R056（元師匠）、R019（獅子堂との付き合い）、R092（炭谷との付き合い）。所持金28,000円。物証：I1023。所持品：私物の釣り道具。
+  - id: R024
+    name: 白鳥 礼司
+    kana: しらとり れいじ
+    nickname: 院長
+    age: 55
+    job: 町立病院長
+    district: 坂の上
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 町外から赴任してきた、プライドの高い人
+    goal: 町議会で病院への補助を確保する
+    secret: {id: S024, type: ③経歴・自慢話などの嘘, severity: 2, text: 院長室の「学会賞」の盾は、実は参加賞, evidence: I1024, related: [R028, R011, R025]}
+    relations:
+      - {to: R028, layer: life, label: ライバル, trust: -20, conflict: true}
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R025, layer: life, label: 大庭との付き合い, trust: 20, conflict: false}
+    cash: 140000
+    items:
+      - I1024
+    sheet: |-
+      白鳥 礼司（院長）55歳。町立病院長・坂の上。金銭3/正直4/社交3/規則3。クセ・性格：町外から赴任してきた、プライドの高い人。目標：町議会で病院への補助を確保する。公言していること：「院長室の盾は学会賞」。秘密：院長室の「学会賞」の盾は、実は参加賞。関係：R028（ライバル）、R011（町長との付き合い）、R025（大庭との付き合い）。所持金140,000円。物証：I1024。所持品：院長室の参加賞の盾。
+  - id: R025
+    name: 大庭 琴美
+    kana: おおば ことみ
+    nickname: 師長さん
+    age: 45
+    job: 病院の看護師長
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 病院の実質的な主で、話の聞き役
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S025, type: ⑥他人の秘密を知っている, severity: 1, text: 待合室で聞いた家族やお金の話をトメに流している（病状は話さない）, evidence: null, related: [R004, R024,
+        R026]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R024, layer: life, label: 白鳥との付き合い, trust: 20, conflict: false}
+      - {to: R026, layer: life, label: 柚木との付き合い, trust: 20, conflict: false}
+    cash: 48000
+    items: []
+    sheet: |-
+      大庭 琴美（師長さん）45歳。病院の看護師長・駅前。金銭3/正直3/社交3/規則3。クセ・性格：病院の実質的な主で、話の聞き役。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：待合室で聞いた家族やお金の話をトメに流している（病状は話さない）。関係：R004（トメとの付き合い）、R024（白鳥との付き合い）、R026（柚木との付き合い）。所持金48,000円。物証：設定なし。所持品：設定なし。
+  - id: R026
+    name: 柚木 奏
+    kana: ゆずき かなで
+    nickname: ゆずき
+    age: 25
+    job: 病院の看護師
+    district: みそか台団地
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 正義感が強く、いつも寝不足
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S026, type: ③経歴・自慢話などの嘘, severity: 1, text: 看護学校で「首席だった」と言っているが、成績は真ん中, evidence: null, related: [R025, R014, R089]}
+    relations:
+      - {to: R025, layer: life, label: 大庭との付き合い, trust: 20, conflict: false}
+      - {to: R014, layer: life, label: 戸部との付き合い, trust: 20, conflict: false}
+      - {to: R089, layer: life, label: 星野との付き合い, trust: 20, conflict: false}
+    cash: 16000
+    items: []
+    sheet: |-
+      柚木 奏（ゆずき）25歳。病院の看護師・みそか台団地。金銭3/正直4/社交3/規則3。クセ・性格：正義感が強く、いつも寝不足。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：看護学校で「首席だった」と言っているが、成績は真ん中。関係：R025（大庭との付き合い）、R014（戸部との付き合い）、R089（星野との付き合い）。所持金16,000円。物証：設定なし。所持品：設定なし。
+  - id: R027
+    name: 間宮 修
+    kana: まみや おさむ
+    nickname: 病院の事務方
+    age: 35
+    job: 病院事務
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 数字にうるさい
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S027, type: ③経歴・自慢話などの嘘, severity: 1, text: 「平均待ち時間15分」の掲示は、測ったことのない自分で決めた数字, evidence: I1027, related: [R024, R012,
+        R028]}
+    relations:
+      - {to: R024, layer: life, label: 白鳥との付き合い, trust: 20, conflict: false}
+      - {to: R012, layer: life, label: 三輪との付き合い, trust: 20, conflict: false}
+      - {to: R028, layer: life, label: 榊原との付き合い, trust: 20, conflict: false}
+    cash: 30000
+    items:
+      - I1027
+    sheet: |-
+      間宮 修（病院の事務方）35歳。病院事務・駅前。金銭3/正直4/社交3/規則3。クセ・性格：数字にうるさい。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：「平均待ち時間15分」の掲示は、測ったことのない自分で決めた数字。関係：R024（白鳥との付き合い）、R012（三輪との付き合い）、R028（榊原との付き合い）。所持金30,000円。物証：I1027。所持品：「平均待ち時間15分」の掲示。
+  - id: R028
+    name: 榊原 宗一
+    kana: さかきばら そういち
+    nickname: 大先生
+    age: 75
+    job: みそか診療所長
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 町医者40年。患者に慕われ、病院を嫌っている
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S028, type: ⑤小さな違反・隠しごと, severity: 1, text: 後継ぎがおらず閉院を考えているが、誰にも言っていない, evidence: null, related: [R024, R001, R029]}
+    relations:
+      - {to: R024, layer: life, label: ライバル, trust: -20, conflict: true}
+      - {to: R001, layer: emotion, label: 碁仲間, trust: 20, conflict: false}
+      - {to: R029, layer: life, label: 野上との付き合い, trust: 20, conflict: false}
+    cash: 160000
+    items: []
+    sheet: |-
+      榊原 宗一（大先生）75歳。みそか診療所長・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：町医者40年。患者に慕われ、病院を嫌っている。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：後継ぎがおらず閉院を考えているが、誰にも言っていない。関係：R024（ライバル）、R001（碁仲間）、R029（野上との付き合い）。所持金160,000円。物証：設定なし。所持品：設定なし。
+  - id: R029
+    name: 野上 あずさ
+    kana: のがみ あずさ
+    nickname: 受付のあずささん
+    age: 45
+    job: 診療所の受付
+    district: 川べり
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 段取り上手
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S029, type: ③経歴・自慢話などの嘘, severity: 1, text: 「予約は来た順」と言いながら、空いた枠を常連に先に回している, evidence: null, related: [R028, R007, R030]}
+    relations:
+      - {to: R028, layer: life, label: 榊原との付き合い, trust: 20, conflict: false}
+      - {to: R007, layer: life, label: 常連, trust: 20, conflict: false}
+      - {to: R030, layer: life, label: 雲井との付き合い, trust: 20, conflict: false}
+    cash: 22000
+    items: []
+    sheet: |-
+      野上 あずさ（受付のあずささん）45歳。診療所の受付・川べり。金銭3/正直4/社交3/規則3。クセ・性格：段取り上手。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：「予約は来た順」と言いながら、空いた枠を常連に先に回している。関係：R028（榊原との付き合い）、R007（常連）、R030（雲井との付き合い）。所持金22,000円。物証：設定なし。所持品：設定なし。
+  - id: R030
+    name: 雲井 昭
+    kana: くもい あきら
+    nickname: 薬局のくもさん
+    age: 65
+    job: みそか薬局の薬剤師
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 皮肉屋
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S030, type: ⑤小さな違反・隠しごと, severity: 1, text: 店頭の「漢方相談員」の資格は、通信講座の修了証, evidence: null, related: [R028, R024, R048]}
+    relations:
+      - {to: R028, layer: life, label: 榊原との付き合い, trust: 20, conflict: false}
+      - {to: R024, layer: life, label: 白鳥との付き合い, trust: 20, conflict: false}
+      - {to: R048, layer: money, label: 市販薬で競合, trust: -20, conflict: true}
+    cash: 75000
+    items: []
+    sheet: |-
+      雲井 昭（薬局のくもさん）65歳。みそか薬局の薬剤師・駅前。金銭3/正直3/社交3/規則3。クセ・性格：皮肉屋。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：店頭の「漢方相談員」の資格は、通信講座の修了証。関係：R028（榊原との付き合い）、R024（白鳥との付き合い）、R048（市販薬で競合）。所持金75,000円。物証：設定なし。所持品：設定なし。
+  - id: R031
+    name: 菱川 惣太郎
+    kana: ひしかわ そうたろう
+    nickname: 蔵元の旦那
+    age: 65
+    job: 三十日醸造の社長
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 町の名士で、町長の後援会長
+    goal: 借地の更新交渉を進め、Day25の賞与を決める
+    secret: {id: S031, type: ⑤小さな違反・隠しごと, severity: 2, text: 工場の土地の一部は御影からの借地で、更新の交渉に失敗しかけている, evidence: null, related: [R011, R060, R032]}
+    relations:
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R060, layer: money, label: 地主, trust: 20, conflict: false}
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+    cash: 300000
+    items: []
+    sheet: |-
+      菱川 惣太郎（蔵元の旦那）65歳。三十日醸造の社長・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：町の名士で、町長の後援会長。目標：借地の更新交渉を進め、Day25の賞与を決める。公言していること：「今期は赤字」。秘密：工場の土地の一部は御影からの借地で、更新の交渉に失敗しかけている。関係：R011（町長との付き合い）、R060（地主）、R032（黒須との付き合い）。所持金300,000円。物証：設定なし。所持品：設定なし。
+  - id: R032
+    name: 黒須 剛
+    kana: くろす つよし
+    nickname: 工場長
+    age: 55
+    job: 醸造所の工場長（日雇い5枠の割当役）
+    district: 工場通り
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 叩き上げで、すぐ怒鳴る
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S032, type: ③経歴・自慢話などの嘘, severity: 2, text: 日雇いは好き嫌いで割り当てているが、記録には「技能順」と書いている, evidence: I1032, related: [R031, R034,
+        R003]}
+    relations:
+      - {to: R031, layer: life, label: 菱川との付き合い, trust: 20, conflict: false}
+      - {to: R034, layer: life, label: 組合, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 使いたくない, trust: -20, conflict: true}
+    cash: 60000
+    items:
+      - I1032
+    sheet: |-
+      黒須 剛（工場長）55歳。醸造所の工場長（日雇い5枠の割当役）・工場通り。金銭3/正直4/社交3/規則3。クセ・性格：叩き上げで、すぐ怒鳴る。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：日雇いは好き嫌いで割り当てているが、記録には「技能順」と書いている。関係：R031（菱川との付き合い）、R034（組合）、R003（使いたくない）。所持金60,000円。物証：I1032。所持品：日雇いの技能順割当表。
+  - id: R033
+    name: 綾瀬 美雪
+    kana: あやせ みゆき
+    nickname: 経理の綾瀬さん
+    age: 45
+    job: 醸造所の経理
+    district: 坂の上
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 無表情で電卓を叩く
+    goal: Day25の賞与までに経理上の収支を整理する
+    secret: {id: S033, type: ③経歴・自慢話などの嘘, severity: 2, text: 社長の指示で、従業員には「今期は赤字」と説明しているが実際は黒字（賞与を減らすため）, evidence: I1033, related: [R031,
+        R035, R010]}
+    relations:
+      - {to: R031, layer: life, label: 菱川との付き合い, trust: 20, conflict: false}
+      - {to: R035, layer: life, label: 宇佐美との付き合い, trust: 20, conflict: false}
+      - {to: R010, layer: life, label: 真柴との付き合い, trust: 20, conflict: false}
+    cash: 65000
+    items:
+      - I1033
+    sheet: |-
+      綾瀬 美雪（経理の綾瀬さん）45歳。醸造所の経理・坂の上。金銭3/正直4/社交3/規則3。クセ・性格：無表情で電卓を叩く。目標：Day25の賞与までに経理上の収支を整理する。公言していること：「今期は赤字」。秘密：社長の指示で、従業員には「今期は赤字」と説明しているが実際は黒字（賞与を減らすため）。関係：R031（菱川との付き合い）、R035（宇佐美との付き合い）、R010（真柴との付き合い）。所持金65,000円。物証：I1033。所持品：醸造所の黒字を示す経理記録。
+  - id: R034
+    name: 迫田 健吾
+    kana: さこだ けんご
+    nickname: 班長
+    age: 45
+    job: 醸造所のライン班長・組合代表
+    district: 工場通り
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 正義漢で、賃上げ要求の旗振り役
+    goal: Day25の支給を前に待遇改善を求める
+    secret: {id: S034, type: ③経歴・自慢話などの嘘, severity: 1, text: 去年、樽1本をダメにした自分のミスを部下のせいにした, evidence: null, related: [R032, R035, R080]}
+    relations:
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+      - {to: R035, layer: life, label: 宇佐美との付き合い, trust: 20, conflict: false}
+      - {to: R080, layer: life, label: 霜月との付き合い, trust: 20, conflict: false}
+    cash: 26000
+    items: []
+    sheet: |-
+      迫田 健吾（班長）45歳。醸造所のライン班長・組合代表・工場通り。金銭3/正直4/社交3/規則3。クセ・性格：正義漢で、賃上げ要求の旗振り役。目標：Day25の支給を前に待遇改善を求める。秘密：去年、樽1本をダメにした自分のミスを部下のせいにした。関係：R032（黒須との付き合い）、R035（宇佐美との付き合い）、R080（霜月との付き合い）。所持金26,000円。物証：設定なし。所持品：設定なし。
+  - id: R035
+    name: 宇佐美 菜々
+    kana: うさみ なな
+    nickname: 菜々
+    age: 25
+    job: 醸造所のライン
+    district: 工場通り
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 皮肉屋の日記派
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S035, type: ⑥他人の秘密を知っている, severity: 1, text: 迫田の樽の件の真相を知っている, evidence: I1035, related: [R034, R033, R052]}
+    relations:
+      - {to: R034, layer: life, label: 迫田との付き合い, trust: 20, conflict: false}
+      - {to: R033, layer: life, label: 綾瀬との付き合い, trust: 20, conflict: false}
+      - {to: R052, layer: life, label: 天野との付き合い, trust: 20, conflict: false}
+    cash: 14000
+    items:
+      - I1035
+    sheet: |-
+      宇佐美 菜々（菜々）25歳。醸造所のライン・工場通り。金銭3/正直3/社交3/規則3。クセ・性格：皮肉屋の日記派。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：迫田の樽の件の真相を知っている。関係：R034（迫田との付き合い）、R033（綾瀬との付き合い）、R052（天野との付き合い）。所持金14,000円。物証：I1035。所持品：樽の件を記した日記。
+  - id: R036
+    name: 富樫 力
+    kana: とがし りき
+    nickname: リキさん
+    age: 35
+    job: 醸造所のライン
+    district: 工場通り
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 単純で、何でも腕相撲で決めたがる
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S036, type: ③経歴・自慢話などの嘘, severity: 1, text: 「元実業団の重量挙げ選手」は嘘で、高校の部活だけ, evidence: null, related: [R034, R057, R083]}
+    relations:
+      - {to: R034, layer: life, label: 迫田との付き合い, trust: 20, conflict: false}
+      - {to: R057, layer: life, label: 森との付き合い, trust: 20, conflict: false}
+      - {to: R083, layer: money, label: '5,000円を貸している', trust: 20, conflict: false}
+    cash: 11000
+    items: []
+    sheet: |-
+      富樫 力（リキさん）35歳。醸造所のライン・工場通り。金銭3/正直4/社交3/規則3。クセ・性格：単純で、何でも腕相撲で決めたがる。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：「元実業団の重量挙げ選手」は嘘で、高校の部活だけ。関係：R034（迫田との付き合い）、R057（森との付き合い）、R083（5,000円を貸している）。所持金11,000円。物証：設定なし。所持品：設定なし。
+  - id: R037
+    name: 稲葉 昇
+    kana: いなば のぼる
+    nickname: 昇さん
+    age: 65
+    job: 醸造所のベテラン
+    district: 工場通り
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 定年間近で、話は昔話ばかり
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S037, type: ⑤小さな違反・隠しごと, severity: 1, text: 社宅の退去期限を過ぎても住み続けている, evidence: null, related: [R032, R061, R075]}
+    relations:
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+      - {to: R061, layer: life, label: 柳との付き合い, trust: 20, conflict: false}
+      - {to: R075, layer: life, label: 石動との付き合い, trust: 20, conflict: false}
+    cash: 40000
+    items: []
+    sheet: |-
+      稲葉 昇（昇さん）65歳。醸造所のベテラン・工場通り。金銭3/正直3/社交3/規則3。クセ・性格：定年間近で、話は昔話ばかり。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：社宅の退去期限を過ぎても住み続けている。関係：R032（黒須との付き合い）、R061（柳との付き合い）、R075（石動との付き合い）。所持金40,000円。物証：設定なし。所持品：設定なし。
+  - id: R038
+    name: 汐見 理沙
+    kana: しおみ りさ
+    nickname: 品管の汐見さん
+    age: 35
+    job: 醸造所の品質管理
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 測定魔で、数字でしか話さない
+    goal: Day18の測定結果公開に備えて臭気の記録をそろえる
+    secret: {id: S038, type: ③経歴・自慢話などの嘘, severity: 2, text: 工場長に頼まれ、排水の臭気の値を「良い日の分だけ」掲示している, evidence: I1038, related: [R032, R068, R063]}
+    relations:
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+      - {to: R068, layer: life, label: 苦情の主, trust: -20, conflict: true}
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+    cash: 36000
+    items:
+      - I1038
+    sheet: |-
+      汐見 理沙（品管の汐見さん）35歳。醸造所の品質管理・駅前。金銭3/正直4/社交3/規則3。クセ・性格：測定魔で、数字でしか話さない。目標：Day18の測定結果公開に備えて臭気の記録をそろえる。秘密：工場長に頼まれ、排水の臭気の値を「良い日の分だけ」掲示している。関係：R032（黒須との付き合い）、R068（苦情の主）、R063（文月との付き合い）。所持金36,000円。物証：I1038。所持品：臭気の測定記録と掲示用の抜粋。
+  - id: R039
+    name: 伊吹 拓海
+    kana: いぶき たくみ
+    nickname: 営業の伊吹くん
+    age: 35
+    job: 醸造所の町外営業
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 口がうまく、バスで町外に通う
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S039, type: ③経歴・自慢話などの嘘, severity: 1, text: 取引先を「大手スーパー」と言っているが、実際は道の駅1軒, evidence: null, related: [R031, R071, R053]}
+    relations:
+      - {to: R031, layer: life, label: 菱川との付き合い, trust: 20, conflict: false}
+      - {to: R071, layer: life, label: 久我との付き合い, trust: 20, conflict: false}
+      - {to: R053, layer: life, label: 居酒屋の常連, trust: 20, conflict: false}
+    cash: 45000
+    items: []
+    sheet: |-
+      伊吹 拓海（営業の伊吹くん）35歳。醸造所の町外営業・駅前。金銭3/正直4/社交3/規則3。クセ・性格：口がうまく、バスで町外に通う。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：取引先を「大手スーパー」と言っているが、実際は道の駅1軒。関係：R031（菱川との付き合い）、R071（久我との付き合い）、R053（居酒屋の常連）。所持金45,000円。物証：設定なし。所持品：設定なし。
+  - id: R040
+    name: 小野寺 恵
+    kana: おのでら めぐみ
+    nickname: めぐさん
+    age: 45
+    job: 醸造所のパート
+    district: みそか台団地
+    personality: {money: 1, honesty: 4, social: 3, rule: 3}
+    quirk: 子ども2人（背景）を育てる節約家
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S040, type: ③経歴・自慢話などの嘘, severity: 1, text: 時給を上げてもらうため「隣町の工場から誘われている」と嘘をついた, evidence: null, related: [R041, R074, R084]}
+    relations:
+      - {to: R041, layer: life, label: 南雲との付き合い, trust: 20, conflict: false}
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+      - {to: R084, layer: life, label: 志摩ノリコとの付き合い, trust: 20, conflict: false}
+    cash: 8000
+    items: []
+    sheet: |-
+      小野寺 恵（めぐさん）45歳。醸造所のパート・みそか台団地。金銭1/正直4/社交3/規則3。クセ・性格：子ども2人（背景）を育てる節約家。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：時給を上げてもらうため「隣町の工場から誘われている」と嘘をついた。関係：R041（南雲との付き合い）、R074（大門との付き合い）、R084（志摩ノリコとの付き合い）。所持金8,000円。物証：設定なし。所持品：設定なし。
+  - id: R041
+    name: 南雲 由香里
+    kana: なぐも ゆかり
+    nickname: 由香里
+    age: 55
+    job: 醸造所のパート
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 5, rule: 3}
+    quirk: 噂好きで、恵の先輩
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S041, type: ⑥他人の秘密を知っている, severity: 1, text: トメのひみつ帳の「団地版」を自分でも付けている, evidence: I1041, related: [R040, R004, R051]}
+    relations:
+      - {to: R040, layer: life, label: 小野寺との付き合い, trust: 20, conflict: false}
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R051, layer: life, label: マキとの付き合い, trust: 20, conflict: false}
+    cash: 13000
+    items:
+      - I1041
+    sheet: |-
+      南雲 由香里（由香里）55歳。醸造所のパート・みそか台団地。金銭3/正直3/社交5/規則3。クセ・性格：噂好きで、恵の先輩。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：トメのひみつ帳の「団地版」を自分でも付けている。関係：R040（小野寺との付き合い）、R004（トメとの付き合い）、R051（マキとの付き合い）。所持金13,000円。物証：I1041。所持品：団地版ひみつ帳。
+  - id: R042
+    name: 古賀 銀二
+    kana: こが ぎんじ
+    nickname: 市場の銀さん
+    age: 75
+    job: 朝市の世話役（区画と日雇い2枠の割当役）
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 仕切り屋
+    goal: 朝市の区画と日雇い枠を毎朝割り当てる
+    secret: {id: S042, type: ⑤小さな違反・隠しごと, severity: 1, text: 区画割りのくじを毎回自分で作っていて、当たりの位置を知っている, evidence: I1042, related: [R043, R006, R009]}
+    relations:
+      - {to: R043, layer: life, label: 八木との付き合い, trust: 20, conflict: false}
+      - {to: R006, layer: life, label: 丸岡との付き合い, trust: 20, conflict: false}
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+    cash: 55000
+    items:
+      - I1042
+    sheet: |-
+      古賀 銀二（市場の銀さん）75歳。朝市の世話役（区画と日雇い2枠の割当役）・川べり。金銭3/正直3/社交3/規則3。クセ・性格：仕切り屋。目標：朝市の区画と日雇い枠を毎朝割り当てる。秘密：区画割りのくじを毎回自分で作っていて、当たりの位置を知っている。関係：R043（八木との付き合い）、R006（丸岡との付き合い）、R009（土屋との付き合い）。所持金55,000円。物証：I1042。所持品：朝市の区画割当くじ。
+  - id: R043
+    name: 八木 ひろみ
+    kana: やぎ ひろみ
+    nickname: 八百屋のひろみさん
+    age: 55
+    job: 朝市の八百屋
+    district: 川べり
+    personality: {money: 1, honesty: 4, social: 3, rule: 3}
+    quirk: 元気で値切り上手
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S043, type: ③経歴・自慢話などの嘘, severity: 1, text: 「朝採れ」の札を付けた野菜の半分は前日に採ったもの, evidence: I1043, related: [R009, R042, R068]}
+    relations:
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+      - {to: R042, layer: life, label: 古賀との付き合い, trust: 20, conflict: false}
+      - {to: R068, layer: life, label: 稗田との付き合い, trust: 20, conflict: false}
+    cash: 32000
+    items:
+      - I1043
+    sheet: |-
+      八木 ひろみ（八百屋のひろみさん）55歳。朝市の八百屋・川べり。金銭1/正直4/社交3/規則3。クセ・性格：元気で値切り上手。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：「朝採れ」の札を付けた野菜の半分は前日に採ったもの。関係：R009（土屋との付き合い）、R042（古賀との付き合い）、R068（稗田との付き合い）。所持金32,000円。物証：I1043。所持品：野菜の「朝採れ」の札。
+  - id: R044
+    name: 船越 辰男
+    kana: ふなこし たつお
+    nickname: 魚辰
+    age: 65
+    job: 魚の行商（バスで仕入れる）
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 威勢がいい
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S044, type: ⑤小さな違反・隠しごと, severity: 1, text: 計算が苦手で毎晩丸岡に帳面を見てもらっており、売上を丸岡に全部知られている, evidence: I1044, related: [R006, R071,
+        R053]}
+    relations:
+      - {to: R006, layer: life, label: 丸岡との付き合い, trust: 20, conflict: false}
+      - {to: R071, layer: life, label: 久我との付き合い, trust: 20, conflict: false}
+      - {to: R053, layer: life, label: 霧島との付き合い, trust: 20, conflict: false}
+    cash: 27000
+    items:
+      - I1044
+    sheet: |-
+      船越 辰男（魚辰）65歳。魚の行商（バスで仕入れる）・駅前。金銭3/正直3/社交3/規則3。クセ・性格：威勢がいい。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：計算が苦手で毎晩丸岡に帳面を見てもらっており、売上を丸岡に全部知られている。関係：R006（丸岡との付き合い）、R071（久我との付き合い）、R053（霧島との付き合い）。所持金27,000円。物証：I1044。所持品：魚の行商の売上帳。
+  - id: R045
+    name: 花村 リツ
+    kana: はなむら りつ
+    nickname: 花屋のリツさん
+    age: 35
+    job: 花屋
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: ロマンチスト
+    goal: 晦日祭までに花の仕入れ代を確保する
+    secret: {id: S045, type: ②借金・金銭上の弱み, severity: 1, text: 晦日祭の花の注文を受けたのに、仕入れ代が足りない, evidence: I1045, related: [R073, R007, R059]}
+    relations:
+      - {to: R073, layer: life, label: 秋津との付き合い, trust: 20, conflict: false}
+      - {to: R007, layer: life, label: カエデとの付き合い, trust: 20, conflict: false}
+      - {to: R059, layer: life, label: 宮坂との付き合い, trust: 20, conflict: false}
+    cash: 6500
+    items:
+      - I1045
+    sheet: |-
+      花村 リツ（花屋のリツさん）35歳。花屋・駅前。金銭3/正直3/社交3/規則3。クセ・性格：ロマンチスト。目標：晦日祭までに花の仕入れ代を確保する。秘密：晦日祭の花の注文を受けたのに、仕入れ代が足りない。関係：R073（秋津との付き合い）、R007（カエデとの付き合い）、R059（宮坂との付き合い）。所持金6,500円。物証：I1045。所持品：晦日祭の花の注文書。
+  - id: R046
+    name: 木暮 タエ
+    kana: こぐれ たえ
+    nickname: 惣菜のタエさん
+    age: 65
+    job: 朝市の惣菜屋
+    district: みそか台団地
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 世話好きで、口癖は「食べていき」
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S046, type: ③経歴・自慢話などの嘘, severity: 1, text: 売れ残りを翌日に「本日の煮物」として出している, evidence: null, related: [R022, R002, R074]}
+    relations:
+      - {to: R022, layer: life, label: 須田との付き合い, trust: 20, conflict: false}
+      - {to: R002, layer: money, label: 競合, trust: -20, conflict: true}
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+    cash: 21000
+    items: []
+    sheet: |-
+      木暮 タエ（惣菜のタエさん）65歳。朝市の惣菜屋・みそか台団地。金銭3/正直4/社交3/規則3。クセ・性格：世話好きで、口癖は「食べていき」。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：売れ残りを翌日に「本日の煮物」として出している。関係：R022（須田との付き合い）、R002（競合）、R074（大門との付き合い）。所持金21,000円。物証：設定なし。所持品：設定なし。
+  - id: R047
+    name: 大豆生田 平八
+    kana: おおまめうだ へいはち
+    nickname: 豆腐屋の平さん
+    age: 75
+    job: 豆腐屋
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 早起きで頑固
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S047, type: ⑤小さな違反・隠しごと, severity: 1, text: 醸造所と大豆を物々交換していて、台帳を通していない, evidence: null, related: [R031, R037, R046]}
+    relations:
+      - {to: R031, layer: life, label: 菱川との付き合い, trust: 20, conflict: false}
+      - {to: R037, layer: life, label: 稲葉との付き合い, trust: 20, conflict: false}
+      - {to: R046, layer: life, label: 木暮との付き合い, trust: 20, conflict: false}
+    cash: 38000
+    items: []
+    sheet: |-
+      大豆生田 平八（豆腐屋の平さん）75歳。豆腐屋・川べり。金銭3/正直3/社交3/規則3。クセ・性格：早起きで頑固。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：醸造所と大豆を物々交換していて、台帳を通していない。関係：R031（菱川との付き合い）、R037（稲葉との付き合い）、R046（木暮との付き合い）。所持金38,000円。物証：設定なし。所持品：設定なし。
+  - id: R048
+    name: 一ノ瀬 翔
+    kana: いちのせ しょう
+    nickname: マートの店長
+    age: 35
+    job: ミソカマート（チェーンのコンビニ）店長
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 合理主義で、本部の数字に追われている
+    goal: マートの売上目標を達成し、銀太を引き抜く
+    secret: {id: S048, type: ③経歴・自慢話などの嘘, severity: 2, text: 本部には毎日「売上目標を達成」と報告しているが、実際は7割, evidence: I1048, related: [R006, R049, R099]}
+    relations:
+      - {to: R006, layer: life, label: 宿敵, trust: -20, conflict: true}
+      - {to: R049, layer: life, label: 大和田との付き合い, trust: 20, conflict: false}
+      - {to: R099, layer: life, label: 引き抜こうとしている, trust: 20, conflict: false}
+    cash: 40000
+    items:
+      - I1048
+    sheet: |-
+      一ノ瀬 翔（マートの店長）35歳。ミソカマート（チェーンのコンビニ）店長・駅前。金銭3/正直4/社交3/規則3。クセ・性格：合理主義で、本部の数字に追われている。目標：マートの売上目標を達成し、銀太を引き抜く。秘密：本部には毎日「売上目標を達成」と報告しているが、実際は7割。関係：R006（宿敵）、R049（大和田との付き合い）、R099（引き抜こうとしている）。所持金40,000円。物証：I1048。所持品：売上報告と実績記録。
+  - id: R049
+    name: 大和田 リオ
+    kana: おおわだ りお
+    nickname: リオ
+    age: 25
+    job: ミソカマートの店員
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 気だるげな夜勤組
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S049, type: ⑤小さな違反・隠しごと, severity: 1, text: 廃棄の弁当を団地の知り合いに配っている（本部の規則違反）, evidence: null, related: [R048, R080, R040]}
+    relations:
+      - {to: R048, layer: life, label: 一ノ瀬との付き合い, trust: 20, conflict: false}
+      - {to: R080, layer: life, label: 霜月との付き合い, trust: 20, conflict: false}
+      - {to: R040, layer: life, label: 小野寺との付き合い, trust: 20, conflict: false}
+    cash: 7000
+    items: []
+    sheet: |-
+      大和田 リオ（リオ）25歳。ミソカマートの店員・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：気だるげな夜勤組。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：廃棄の弁当を団地の知り合いに配っている（本部の規則違反）。関係：R048（一ノ瀬との付き合い）、R080（霜月との付き合い）、R040（小野寺との付き合い）。所持金7,000円。物証：設定なし。所持品：設定なし。
+  - id: R050
+    name: 酒井 篤
+    kana: さかい あつし
+    nickname: 酒屋の大将
+    age: 55
+    job: 酒井酒店
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 5, rule: 3}
+    quirk: 酒の話のときだけ饒舌になる
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S050, type: ②借金・金銭上の弱み, severity: 1, text: 居酒屋つごもりへのツケ4万円が回収できていない, evidence: I1050, related: [R053, R031, R006]}
+    relations:
+      - {to: R053, layer: money, label: 債務者, trust: 20, conflict: false}
+      - {to: R031, layer: money, label: 地酒の仕入れ先, trust: 20, conflict: false}
+      - {to: R006, layer: life, label: 丸岡との付き合い, trust: 20, conflict: false}
+    cash: 50000
+    items:
+      - I1050
+    sheet: |-
+      酒井 篤（酒屋の大将）55歳。酒井酒店・駅前。金銭3/正直3/社交5/規則3。クセ・性格：酒の話のときだけ饒舌になる。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：居酒屋つごもりへのツケ4万円が回収できていない。関係：R053（債務者）、R031（地酒の仕入れ先）、R006（丸岡との付き合い）。所持金50,000円。物証：I1050。所持品：居酒屋つごもりへのツケ帳。
+  - id: R051
+    name: 彩川 マキ
+    kana: あやかわ まき
+    nickname: 彩のママ
+    age: 45
+    job: カットハウス彩の店主
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 鏡越しに相手の本音を引き出す
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S051, type: ⑥他人の秘密を知っている, severity: 1, text: 客から聞いた話を、みそか通信に匿名で1件500円で売っている, evidence: null, related: [R063, R004, R052]}
+    relations:
+      - {to: R063, layer: money, label: 買い手, trust: 20, conflict: false}
+      - {to: R004, layer: emotion, label: 噂のライバル, trust: -20, conflict: true}
+      - {to: R052, layer: life, label: 天野との付き合い, trust: 20, conflict: false}
+    cash: 33000
+    items: []
+    sheet: |-
+      彩川 マキ（彩のママ）45歳。カットハウス彩の店主・駅前。金銭3/正直3/社交3/規則3。クセ・性格：鏡越しに相手の本音を引き出す。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：客から聞いた話を、みそか通信に匿名で1件500円で売っている。関係：R063（買い手）、R004（噂のライバル）、R052（天野との付き合い）。所持金33,000円。物証：設定なし。所持品：設定なし。
+  - id: R052
+    name: 天野 ルカ
+    kana: あまの るか
+    nickname: ルカ
+    age: 25
+    job: 美容師見習い
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 夢見がちで、都会に出たい
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S052, type: ⑤小さな違反・隠しごと, severity: 1, text: バス代を貯めて町を出る計画を、店主に言っていない, evidence: null, related: [R051, R035, R071]}
+    relations:
+      - {to: R051, layer: life, label: マキとの付き合い, trust: 20, conflict: false}
+      - {to: R035, layer: life, label: 宇佐美との付き合い, trust: 20, conflict: false}
+      - {to: R071, layer: life, label: 久我との付き合い, trust: 20, conflict: false}
+    cash: 5500
+    items: []
+    sheet: |-
+      天野 ルカ（ルカ）25歳。美容師見習い・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：夢見がちで、都会に出たい。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：バス代を貯めて町を出る計画を、店主に言っていない。関係：R051（マキとの付き合い）、R035（宇佐美との付き合い）、R071（久我との付き合い）。所持金5,500円。物証：設定なし。所持品：設定なし。
+  - id: R053
+    name: 霧島 ノブ子
+    kana: きりしま のぶこ
+    nickname: つごもりの女将
+    age: 65
+    job: 居酒屋つごもりの女将
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 夜の町の調停役
+    goal: Day15に酒井へツケのうち2万円を支払う
+    secret: {id: S053, type: ⑥他人の秘密を知っている, severity: 1, text: 酔った町長から「前向きに検討」の中身を聞いている。酒井に4万円のツケがある, evidence: I1053, related: [R050,
+        R011, R054]}
+    relations:
+      - {to: R050, layer: life, label: 酒井との付き合い, trust: 20, conflict: false}
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R054, layer: life, label: 赤城との付き合い, trust: 20, conflict: false}
+    cash: 18000
+    items:
+      - I1053
+    sheet: |-
+      霧島 ノブ子（つごもりの女将）65歳。居酒屋つごもりの女将・駅前。金銭3/正直3/社交3/規則3。クセ・性格：夜の町の調停役。目標：Day15に酒井へツケのうち2万円を支払う。秘密：酔った町長から「前向きに検討」の中身を聞いている。酒井に4万円のツケがある。関係：R050（酒井との付き合い）、R011（町長との付き合い）、R054（赤城との付き合い）。所持金18,000円。物証：I1053。所持品：つごもりのツケ帳（鵜飼の12,000円）。
+  - id: R054
+    name: 赤城 甚
+    kana: あかぎ じん
+    nickname: 板さん
+    age: 45
+    job: 居酒屋の板前
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 1, rule: 3}
+    quirk: 寡黙な職人で、ルミの店と比べられている
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S054, type: ⑥他人の秘密を知っている, severity: 1, text: ハルと同じホテルにいた縁で、経歴の嘘を知っている, evidence: I081, related: [R053, R008, R002]}
+    relations:
+      - {to: R053, layer: life, label: 霧島との付き合い, trust: 20, conflict: false}
+      - {to: R008, layer: life, label: ハルとの付き合い, trust: 20, conflict: false}
+      - {to: R002, layer: life, label: ルミとの付き合い, trust: 20, conflict: false}
+    cash: 20000
+    items: []
+    sheet: |-
+      赤城 甚（板さん）45歳。居酒屋の板前・駅前。金銭3/正直3/社交1/規則3。クセ・性格：寡黙な職人で、ルミの店と比べられている。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：ハルと同じホテルにいた縁で、経歴の嘘を知っている。関係：R053（霧島との付き合い）、R008（ハルとの付き合い）、R002（ルミとの付き合い）。所持金20,000円。物証：I081。所持品：設定なし。
+  - id: R055
+    name: 鶴見 兵衛
+    kana: つるみ ひょうえ
+    nickname: 三十日屋のご隠居
+    age: 75
+    job: 質・古道具の三十日屋
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 人も物も値踏みする
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S055, type: ③経歴・自慢話などの嘘, severity: 1, text: 看板の「創業百年」は先代から買い取った看板で、自分の店は創業12年, evidence: I1055, related: [R003, R082,
+        R060]}
+    relations:
+      - {to: R003, layer: life, label: 常連, trust: 20, conflict: false}
+      - {to: R082, layer: life, label: 葛城との付き合い, trust: 20, conflict: false}
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+    cash: 180000
+    items:
+      - I1055
+    sheet: |-
+      鶴見 兵衛（三十日屋のご隠居）75歳。質・古道具の三十日屋・駅前。金銭3/正直4/社交3/規則3。クセ・性格：人も物も値踏みする。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。公言していること：「創業百年」。秘密：看板の「創業百年」は先代から買い取った看板で、自分の店は創業12年。関係：R003（常連）、R082（葛城との付き合い）、R060（御影との付き合い）。所持金180,000円。物証：I1055。所持品：「創業百年」の看板。
+  - id: R056
+    name: 大工原 勘太
+    kana: だいくはら かんた
+    nickname: 棟梁
+    age: 65
+    job: 大工原工務店（日雇い2枠の割当役）
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 職人気質で、見積もりはどんぶり勘定
+    goal: 団地の修繕を今度こそ終える
+    secret: {id: S056, type: ⑤小さな違反・隠しごと, severity: 1, text: 役場から請けた団地の修繕の工期を3回延ばしている, evidence: I1056, related: [R015, R057, R095]}
+    relations:
+      - {to: R015, layer: life, label: 寺嶋との付き合い, trust: 20, conflict: false}
+      - {to: R057, layer: life, label: 森との付き合い, trust: 20, conflict: false}
+      - {to: R095, layer: life, label: 桐生との付き合い, trust: 20, conflict: false}
+    cash: 70000
+    items:
+      - I1056
+    sheet: |-
+      大工原 勘太（棟梁）65歳。大工原工務店（日雇い2枠の割当役）・川べり。金銭3/正直3/社交3/規則3。クセ・性格：職人気質で、見積もりはどんぶり勘定。目標：団地の修繕を今度こそ終える。秘密：役場から請けた団地の修繕の工期を3回延ばしている。関係：R015（寺嶋との付き合い）、R057（森との付き合い）、R095（桐生との付き合い）。所持金70,000円。物証：I1056。所持品：団地修繕の工期変更記録。
+  - id: R057
+    name: 森 勇気
+    kana: もり ゆうき
+    nickname: 見習いのユウキ
+    age: 25
+    job: 大工見習い
+    district: 川べり
+    personality: {money: 3, honesty: 2, social: 3, rule: 3}
+    quirk: 素直だが遅刻魔
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S057, type: ⑤小さな違反・隠しごと, severity: 1, text: 棟梁の道具を壊して隠している, evidence: I1057, related: [R056, R036, R003]}
+    relations:
+      - {to: R056, layer: life, label: 大工原との付き合い, trust: 20, conflict: false}
+      - {to: R036, layer: life, label: 富樫との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+    cash: 9000
+    items:
+      - I1057
+    sheet: |-
+      森 勇気（見習いのユウキ）25歳。大工見習い・川べり。金銭3/正直2/社交3/規則3。クセ・性格：素直だが遅刻魔。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：棟梁の道具を壊して隠している。関係：R056（大工原との付き合い）、R036（富樫との付き合い）、R003（鬼塚との付き合い）。所持金9,000円。物証：I1057。所持品：壊して隠した棟梁の道具。
+  - id: R058
+    name: 菅生 テツ
+    kana: すごう てつ
+    nickname: でんきのスゴウ
+    age: 55
+    job: 電器修理屋
+    district: 工場通り
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 機械オタクで、何でも分解する
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S058, type: ③経歴・自慢話などの嘘, severity: 1, text: 預かった修理品を3か月返さず、「部品待ち」と言い続けている, evidence: null, related: [R091, R017, R055]}
+    relations:
+      - {to: R091, layer: life, label: 放送機材, trust: 20, conflict: false}
+      - {to: R017, layer: life, label: 早瀬との付き合い, trust: 20, conflict: false}
+      - {to: R055, layer: life, label: 鶴見との付き合い, trust: 20, conflict: false}
+    cash: 25000
+    items: []
+    sheet: |-
+      菅生 テツ（でんきのスゴウ）55歳。電器修理屋・工場通り。金銭3/正直4/社交3/規則3。クセ・性格：機械オタクで、何でも分解する。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：預かった修理品を3か月返さず、「部品待ち」と言い続けている。関係：R091（放送機材）、R017（早瀬との付き合い）、R055（鶴見との付き合い）。所持金25,000円。物証：設定なし。所持品：設定なし。
+  - id: R059
+    name: 宮坂 譲
+    kana: みやさか ゆずる
+    nickname: ルーペのマスター
+    age: 55
+    job: 喫茶ルーペ
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 5, rule: 3}
+    quirk: 「うちは客の話を記録しない店」と公言する聞き上手
+    goal: 朝凪のパンを仕入れてトーストセットを出す
+    secret: {id: S059, type: ⑤小さな違反・隠しごと, severity: 1, text: 実はカウンターの下でノートに客の会話を書いている, evidence: I1059, related: [R007, R065, R063]}
+    relations:
+      - {to: R007, layer: money, label: パンの仕入れ, trust: 20, conflict: false}
+      - {to: R065, layer: life, label: 鷹野との付き合い, trust: 20, conflict: false}
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+    cash: 42000
+    items:
+      - I1059
+    sheet: |-
+      宮坂 譲（ルーペのマスター）55歳。喫茶ルーペ・駅前。金銭3/正直3/社交5/規則3。クセ・性格：「うちは客の話を記録しない店」と公言する聞き上手。目標：朝凪のパンを仕入れてトーストセットを出す。秘密：実はカウンターの下でノートに客の会話を書いている。関係：R007（パンの仕入れ）、R065（鷹野との付き合い）、R063（文月との付き合い）。所持金42,000円。物証：I1059。所持品：カウンターの下の隠しノート。
+  - id: R060
+    name: 御影 千代子
+    kana: みかげ ちよこ
+    nickname: 御影の奥様
+    age: 75
+    job: 駅前アパートの大地主（御影不動産）
+    district: 坂の上
+    personality: {money: 1, honesty: 4, social: 3, rule: 3}
+    quirk: 上品で計算高い
+    goal: Day10に値上げを通知し、Day16から新家賃を受け取る
+    secret: {id: S060, type: ③経歴・自慢話などの嘘, severity: 2, text: '家賃の値上げ（1,500円→1,800円）の通知を準備済み。自宅の固定資産税は分割で滞納している', evidence: I1060, related: [
+        R031, R002, R066]}
+    relations:
+      - {to: R031, layer: life, label: 借地人, trust: 20, conflict: false}
+      - {to: R002, layer: money, label: 借家人, trust: 20, conflict: false}
+      - {to: R066, layer: life, label: 代書, trust: 20, conflict: false}
+    cash: 400000
+    items:
+      - I1060
+    sheet: |-
+      御影 千代子（御影の奥様）75歳。駅前アパートの大地主（御影不動産）・坂の上。金銭1/正直4/社交3/規則3。クセ・性格：上品で計算高い。目標：Day10に値上げを通知し、Day16から新家賃を受け取る。公言していること：「固定資産税は払っている」。秘密：家賃の値上げ（1,500円→1,800円）の通知を準備済み。自宅の固定資産税は分割で滞納している。関係：R031（借地人）、R002（借家人）、R066（代書）。所持金400,000円。物証：I1060。所持品：固定資産税の督促状と家賃値上げ通知の控え。
+  - id: R061
+    name: 柳 源太郎
+    kana: やなぎ げんたろう
+    nickname: 川べりの大家さん
+    age: 65
+    job: 川べり貸家の大家
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 人情派だが、雨漏りは直さない
+    goal: 借家の修繕計画を立てる
+    secret: {id: S061, type: ⑤小さな違反・隠しごと, severity: 1, text: 借家3軒の修繕を「来月やる」と1年言い続けている, evidence: I1061, related: [R007, R008, R056]}
+    relations:
+      - {to: R007, layer: money, label: 借家人, trust: 20, conflict: false}
+      - {to: R008, layer: money, label: 借家人, trust: 20, conflict: false}
+      - {to: R056, layer: life, label: 大工原との付き合い, trust: 20, conflict: false}
+    cash: 110000
+    items:
+      - I1061
+    sheet: |-
+      柳 源太郎（川べりの大家さん）65歳。川べり貸家の大家・川べり。金銭3/正直3/社交3/規則3。クセ・性格：人情派だが、雨漏りは直さない。目標：借家の修繕計画を立てる。秘密：借家3軒の修繕を「来月やる」と1年言い続けている。関係：R007（借家人）、R008（借家人）、R056（大工原との付き合い）。所持金110,000円。物証：I1061。所持品：貸家の修繕記録。
+  - id: R062
+    name: 白井 澄子
+    kana: しらい すみこ
+    nickname: クリーニングの白井さん
+    age: 55
+    job: 白井クリーニング
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: ポケットの中身で客のことが全部わかる
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S062, type: ⑥他人の秘密を知っている, severity: 1, text: 預かった服のポケットから出た紙を、返す前に全部読んでいる, evidence: null, related: [R004, R051, R025]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R051, layer: life, label: マキとの付き合い, trust: 20, conflict: false}
+      - {to: R025, layer: life, label: 大庭との付き合い, trust: 20, conflict: false}
+    cash: 26000
+    items: []
+    sheet: |-
+      白井 澄子（クリーニングの白井さん）55歳。白井クリーニング・駅前。金銭3/正直3/社交3/規則3。クセ・性格：ポケットの中身で客のことが全部わかる。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：預かった服のポケットから出た紙を、返す前に全部読んでいる。関係：R004（トメとの付き合い）、R051（マキとの付き合い）、R025（大庭との付き合い）。所持金26,000円。物証：設定なし。所持品：設定なし。
+  - id: R063
+    name: 文月 修造
+    kana: ふみづき しゅうぞう
+    nickname: 編集長
+    age: 65
+    job: みそか通信の編集長
+    district: 坂の上
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 元地方紙記者で、スクープに飢えている
+    goal: Day3の創刊日程に合わせて町内の取材を進める
+    secret: {id: S063, type: ③経歴・自慢話などの嘘, severity: 2, text: 去年の号外「醸造所移転か」は裏取りなしの誤報で、訂正を出していない, evidence: I1063, related: [R051, R020,
+        R001]}
+    relations:
+      - {to: R051, layer: life, label: ネタ元, trust: 20, conflict: false}
+      - {to: R020, layer: life, label: 投書者, trust: 20, conflict: false}
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+    cash: 30000
+    items:
+      - I1063
+    sheet: |-
+      文月 修造（編集長）65歳。みそか通信の編集長・坂の上。金銭3/正直4/社交3/規則3。クセ・性格：元地方紙記者で、スクープに飢えている。目標：Day3の創刊日程に合わせて町内の取材を進める。公言していること：「裏は取った」。秘密：去年の号外「醸造所移転か」は裏取りなしの誤報で、訂正を出していない。関係：R051（ネタ元）、R020（投書者）、R001（大河内との付き合い）。所持金30,000円。物証：I1063。所持品：訂正を出していない醸造所移転の号外。
+  - id: R064
+    name: 千田 ゆず
+    kana: ちだ ゆず
+    nickname: 記者見習い
+    age: 25
+    job: みそか通信の記者見習い
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 何でもメモして走り回る
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S064, type: ②借金・金銭上の弱み, severity: 1, text: '取材の謝礼を立て替えすぎて、編集長に8,000円の借りがある', evidence: I1064, related: [R063, R013, R003]}
+    relations:
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+      - {to: R013, layer: life, label: 片桐との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+    cash: 2500
+    items:
+      - I1064
+    sheet: |-
+      千田 ゆず（記者見習い）25歳。みそか通信の記者見習い・駅前。金銭3/正直3/社交3/規則3。クセ・性格：何でもメモして走り回る。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：取材の謝礼を立て替えすぎて、編集長に8,000円の借りがある。関係：R063（文月との付き合い）、R013（片桐との付き合い）、R003（鬼塚との付き合い）。所持金2,500円。物証：I1064。所持品：取材メモと謝礼の立替記録。
+  - id: R065
+    name: 鷹野 銀次
+    kana: たかの ぎんじ
+    nickname: たかの調査
+    age: 55
+    job: 調査事務所（告発の証拠集めを請け負う）
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 口癖は「証拠がすべて」
+    goal: 告発に使える証拠集めを1件請け負う
+    secret: {id: S065, type: ③経歴・自慢話などの嘘, severity: 1, text: 看板の「調査歴20年」は嘘で、町外の興信所は1年で辞めている, evidence: I1065, related: [R003, R059, R013]}
+    relations:
+      - {to: R003, layer: emotion, label: 相棒候補, trust: 20, conflict: false}
+      - {to: R059, layer: life, label: 宮坂との付き合い, trust: 20, conflict: false}
+      - {to: R013, layer: life, label: 片桐との付き合い, trust: 20, conflict: false}
+    cash: 15000
+    items:
+      - I1065
+    sheet: |-
+      鷹野 銀次（たかの調査）55歳。調査事務所（告発の証拠集めを請け負う）・駅前。金銭3/正直4/社交3/規則3。クセ・性格：口癖は「証拠がすべて」。目標：告発に使える証拠集めを1件請け負う。公言していること：「調査歴20年」。秘密：看板の「調査歴20年」は嘘で、町外の興信所は1年で辞めている。関係：R003（相棒候補）、R059（宮坂との付き合い）、R013（片桐との付き合い）。所持金15,000円。物証：I1065。所持品：「調査歴20年」の看板。
+  - id: R066
+    name: 筆坂 えり
+    kana: ふでさか えり
+    nickname: 代書屋さん
+    age: 45
+    job: 代書屋（告発状や弁明書の作成）
+    district: 駅前
+    personality: {money: 3, honesty: 2, social: 3, rule: 3}
+    quirk: 書類に強く、正論で押す
+    goal: 告発状か弁明書の代書を1件受注する
+    secret: {id: S066, type: ⑤小さな違反・隠しごと, severity: 1, text: 告発する側の告発状と、される側の弁明書を両方書いて、両方から料金を取るつもり, evidence: null, related: [R060, R013,
+        R065]}
+    relations:
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+      - {to: R013, layer: life, label: 片桐との付き合い, trust: 20, conflict: false}
+      - {to: R065, layer: life, label: 鷹野との付き合い, trust: 20, conflict: false}
+    cash: 44000
+    items: []
+    sheet: |-
+      筆坂 えり（代書屋さん）45歳。代書屋（告発状や弁明書の作成）・駅前。金銭3/正直2/社交3/規則3。クセ・性格：書類に強く、正論で押す。目標：告発状か弁明書の代書を1件受注する。秘密：告発する側の告発状と、される側の弁明書を両方書いて、両方から料金を取るつもり。関係：R060（御影との付き合い）、R013（片桐との付き合い）、R065（鷹野との付き合い）。所持金44,000円。物証：設定なし。所持品：設定なし。
+  - id: R067
+    name: 安心院 和代
+    kana: あじむ かずよ
+    nickname: 保険のおばちゃん
+    age: 55
+    job: 保険外交員（「告発見舞金保険」を考えている）
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 5, rule: 3}
+    quirk: 人懐っこい営業
+    goal: 告発見舞金保険の加入希望者を探す
+    secret: {id: S067, type: ⑤小さな違反・隠しごと, severity: 1, text: 営業成績のために、親戚名義で2件契約している, evidence: null, related: [R074, R040, R003]}
+    relations:
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+      - {to: R040, layer: life, label: 小野寺との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+    cash: 28000
+    items: []
+    sheet: |-
+      安心院 和代（保険のおばちゃん）55歳。保険外交員（「告発見舞金保険」を考えている）・みそか台団地。金銭3/正直3/社交5/規則3。クセ・性格：人懐っこい営業。目標：告発見舞金保険の加入希望者を探す。秘密：営業成績のために、親戚名義で2件契約している。関係：R074（大門との付き合い）、R040（小野寺との付き合い）、R003（鬼塚との付き合い）。所持金28,000円。物証：設定なし。所持品：設定なし。
+  - id: R068
+    name: 稗田 喜一
+    kana: ひえだ きいち
+    nickname: 喜一さん
+    age: 65
+    job: 専業農家
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 土屋のライバルで、自分の畑を持っている
+    goal: Day18の結果公開で醸造所に説明を求める
+    secret: {id: S068, type: ⑤小さな違反・隠しごと, severity: 1, text: 醸造所の臭いに苦情を出しているが、自分も肥料の臭いで苦情を受けている, evidence: null, related: [R009, R038,
+        R043]}
+    relations:
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+      - {to: R038, layer: life, label: 汐見との付き合い, trust: 20, conflict: false}
+      - {to: R043, layer: life, label: 八木との付き合い, trust: 20, conflict: false}
+    cash: 58000
+    items: []
+    sheet: |-
+      稗田 喜一（喜一さん）65歳。専業農家・川べり。金銭3/正直3/社交3/規則3。クセ・性格：土屋のライバルで、自分の畑を持っている。目標：Day18の結果公開で醸造所に説明を求める。秘密：醸造所の臭いに苦情を出しているが、自分も肥料の臭いで苦情を受けている。関係：R009（土屋との付き合い）、R038（汐見との付き合い）、R043（八木との付き合い）。所持金58,000円。物証：設定なし。所持品：設定なし。
+  - id: R069
+    name: 早苗田 陽
+    kana: さなえだ よう
+    nickname: 新規就農の陽くん
+    age: 35
+    job: 新規就農者（町外から移住）
+    district: 川べり
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 理想家
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S069, type: ③経歴・自慢話などの嘘, severity: 1, text: 「有機栽培」と言っているが、農園の共用の化成肥料を使っている, evidence: null, related: [R009, R068, R045]}
+    relations:
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+      - {to: R068, layer: life, label: 稗田との付き合い, trust: 20, conflict: false}
+      - {to: R045, layer: life, label: 花村との付き合い, trust: 20, conflict: false}
+    cash: 20000
+    items: []
+    sheet: |-
+      早苗田 陽（新規就農の陽くん）35歳。新規就農者（町外から移住）・川べり。金銭3/正直4/社交3/規則3。クセ・性格：理想家。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：「有機栽培」と言っているが、農園の共用の化成肥料を使っている。関係：R009（土屋との付き合い）、R068（稗田との付き合い）、R045（花村との付き合い）。所持金20,000円。物証：設定なし。所持品：設定なし。
+  - id: R070
+    name: 鶏冠井 茂
+    kana: かいで しげる
+    nickname: たまごの茂さん
+    age: 55
+    job: 養鶏場
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 1, rule: 3}
+    quirk: 寡黙
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S070, type: ⑤小さな違反・隠しごと, severity: 1, text: 卵の卸値をミソカマートにだけ安くしている（丸岡に知られたら取引停止）, evidence: I1070, related: [R006, R048,
+        R009]}
+    relations:
+      - {to: R006, layer: life, label: 丸岡との付き合い, trust: 20, conflict: false}
+      - {to: R048, layer: life, label: 一ノ瀬との付き合い, trust: 20, conflict: false}
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+    cash: 34000
+    items:
+      - I1070
+    sheet: |-
+      鶏冠井 茂（たまごの茂さん）55歳。養鶏場・川べり。金銭3/正直3/社交1/規則3。クセ・性格：寡黙。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：卵の卸値をミソカマートにだけ安くしている（丸岡に知られたら取引停止）。関係：R006（丸岡との付き合い）、R048（一ノ瀬との付き合い）、R009（土屋との付き合い）。所持金34,000円。物証：I1070。所持品：卵の卸値表。
+  - id: R071
+    name: 久我 誠
+    kana: くが まこと
+    nickname: バスの運転手さん
+    age: 45
+    job: 町営バスの運転手
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 時間に正確で、町外の情報通
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S071, type: ⑤小さな違反・隠しごと, severity: 1, text: 終バスのあと、鬼塚を町外のくじ売り場まで何度か乗せた, evidence: null, related: [R003, R039, R052]}
+    relations:
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+      - {to: R039, layer: life, label: 伊吹との付き合い, trust: 20, conflict: false}
+      - {to: R052, layer: life, label: 天野との付き合い, trust: 20, conflict: false}
+    cash: 38000
+    items: []
+    sheet: |-
+      久我 誠（バスの運転手さん）45歳。町営バスの運転手・駅前。金銭3/正直3/社交3/規則3。クセ・性格：時間に正確で、町外の情報通。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：終バスのあと、鬼塚を町外のくじ売り場まで何度か乗せた。関係：R003（鬼塚との付き合い）、R039（伊吹との付き合い）、R052（天野との付き合い）。所持金38,000円。物証：設定なし。所持品：設定なし。
+  - id: R072
+    name: 轟 マサル
+    kana: とどろき まさる
+    nickname: 轟タクシー
+    age: 35
+    job: タクシー・運転代行
+    district: 工場通り
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 調子がいい
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S072, type: ⑤小さな違反・隠しごと, severity: 1, text: 料金表がなく、客によって値段を変えている, evidence: null, related: [R053, R011, R003]}
+    relations:
+      - {to: R053, layer: life, label: 霧島との付き合い, trust: 20, conflict: false}
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+    cash: 17000
+    items: []
+    sheet: |-
+      轟 マサル（轟タクシー）35歳。タクシー・運転代行・工場通り。金銭3/正直3/社交3/規則3。クセ・性格：調子がいい。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：料金表がなく、客によって値段を変えている。関係：R053（霧島との付き合い）、R011（町長との付き合い）、R003（鬼塚との付き合い）。所持金17,000円。物証：設定なし。所持品：設定なし。
+  - id: R073
+    name: 秋津 雅楽
+    kana: あきつ うた
+    nickname: 宮司さん
+    age: 65
+    job: みそか神社の宮司
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 穏やかで、晦日祭を主催する
+    goal: Day30の晦日祭を準備する
+    secret: {id: S073, type: ⑤小さな違反・隠しごと, severity: 1, text: 賽銭の振込先が神社名義でなく個人口座（全額を祭りに使っているが帳簿はない）, evidence: null, related: [R045, R001,
+        R011]}
+    relations:
+      - {to: R045, layer: life, label: 花村との付き合い, trust: 20, conflict: false}
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+    cash: 62000
+    items: []
+    sheet: |-
+      秋津 雅楽（宮司さん）65歳。みそか神社の宮司・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：穏やかで、晦日祭を主催する。目標：Day30の晦日祭を準備する。秘密：賽銭の振込先が神社名義でなく個人口座（全額を祭りに使っているが帳簿はない）。関係：R045（花村との付き合い）、R001（大河内との付き合い）、R011（町長との付き合い）。所持金62,000円。物証：設定なし。所持品：設定なし。
+  - id: R074
+    name: 大門 フミ
+    kana: だいもん ふみ
+    nickname: 自治会長
+    age: 75
+    job: 団地の自治会長・年金暮らし（会長選の第三候補）
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 団地の「おかあさん」
+    goal: Day14までに推薦人を10人集める
+    secret: {id: S074, type: ⑤小さな違反・隠しごと, severity: 2, text: '自治会費の集金袋の残高が帳簿と1,200円合わない（原因不明）', evidence: I1074, related: [R015, R009,
+        R001]}
+    relations:
+      - {to: R015, layer: life, label: 寺嶋との付き合い, trust: 20, conflict: false}
+      - {to: R009, layer: emotion, label: 会長選, trust: 20, conflict: false}
+      - {to: R001, layer: emotion, label: 会長選, trust: 20, conflict: false}
+    cash: 45000
+    items:
+      - I1074
+    sheet: |-
+      大門 フミ（自治会長）75歳。団地の自治会長・年金暮らし（会長選の第三候補）・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：団地の「おかあさん」。目標：Day14までに推薦人を10人集める。秘密：自治会費の集金袋の残高が帳簿と1,200円合わない（原因不明）。関係：R015（寺嶋との付き合い）、R009（会長選）、R001（会長選）。所持金45,000円。物証：I1074。所持品：自治会費の帳簿。
+  - id: R075
+    name: 石動 大吉
+    kana: いするぎ だいきち
+    nickname: 碁会所の大吉さん
+    age: 75
+    job: 碁会所の主・年金暮らし
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 負けず嫌い
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S075, type: ⑤小さな違反・隠しごと, severity: 1, text: 大河内に碁で負け越していることを隠している, evidence: I1075, related: [R001, R028, R037]}
+    relations:
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+      - {to: R028, layer: life, label: 榊原との付き合い, trust: 20, conflict: false}
+      - {to: R037, layer: life, label: 稲葉との付き合い, trust: 20, conflict: false}
+    cash: 85000
+    items:
+      - I1075
+    sheet: |-
+      石動 大吉（碁会所の大吉さん）75歳。碁会所の主・年金暮らし・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：負けず嫌い。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：大河内に碁で負け越していることを隠している。関係：R001（大河内との付き合い）、R028（榊原との付き合い）、R037（稲葉との付き合い）。所持金85,000円。物証：I1075。所持品：碁の対局記録。
+  - id: R076
+    name: 浜崎 キヨ
+    kana: はまさき きよ
+    nickname: ベンチのキヨさん
+    age: 85
+    job: 年金暮らし
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 毎日バス停のベンチに座り、人の顔を全部覚える
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S076, type: ⑥他人の秘密を知っている, severity: 1, text: 耳が遠いふりをして、周りの会話を全部聞いている, evidence: null, related: [R004, R071, R074]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R071, layer: life, label: 久我との付き合い, trust: 20, conflict: false}
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+    cash: 52000
+    items: []
+    sheet: |-
+      浜崎 キヨ（ベンチのキヨさん）85歳。年金暮らし・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：毎日バス停のベンチに座り、人の顔を全部覚える。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：耳が遠いふりをして、周りの会話を全部聞いている。関係：R004（トメとの付き合い）、R071（久我との付き合い）、R074（大門との付き合い）。所持金52,000円。物証：設定なし。所持品：設定なし。
+  - id: R077
+    name: 若狭 康夫
+    kana: わかさ やすお
+    nickname: 元総務課長
+    age: 65
+    job: 元役場職員・年金暮らし
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 今の職員を見下している
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S077, type: ⑤小さな違反・隠しごと, severity: 2, text: 現役時代に「紛失」扱いにした軽トラ1号の合鍵が、実は自宅にある, evidence: I1077, related: [R012, R005, R011]}
+    relations:
+      - {to: R012, layer: life, label: 元部下, trust: 20, conflict: false}
+      - {to: R005, layer: life, label: 柊との付き合い, trust: 20, conflict: false}
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+    cash: 98000
+    items:
+      - I1077
+    sheet: |-
+      若狭 康夫（元総務課長）65歳。元役場職員・年金暮らし・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：今の職員を見下している。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：現役時代に「紛失」扱いにした軽トラ1号の合鍵が、実は自宅にある。関係：R012（元部下）、R005（柊との付き合い）、R011（町長との付き合い）。所持金98,000円。物証：I1077。所持品：軽トラ1号の合鍵（自宅保管）。
+  - id: R078
+    name: 舞田 ほのか
+    kana: まいた ほのか
+    nickname: ほのか先生
+    age: 25
+    job: 保育所の保育士
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 明るく、よく歌う
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S078, type: ⑤小さな違反・隠しごと, severity: 1, text: 連絡帳の「今日の様子」を、毎日ほぼ同じ文で済ませている, evidence: I1078, related: [R021, R040, R049]}
+    relations:
+      - {to: R021, layer: life, label: 芦田との付き合い, trust: 20, conflict: false}
+      - {to: R040, layer: life, label: 小野寺との付き合い, trust: 20, conflict: false}
+      - {to: R049, layer: life, label: 大和田との付き合い, trust: 20, conflict: false}
+    cash: 10000
+    items:
+      - I1078
+    sheet: |-
+      舞田 ほのか（ほのか先生）25歳。保育所の保育士・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：明るく、よく歌う。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：連絡帳の「今日の様子」を、毎日ほぼ同じ文で済ませている。関係：R021（芦田との付き合い）、R040（小野寺との付き合い）、R049（大和田との付き合い）。所持金10,000円。物証：I1078。所持品：保育所の連絡帳の控え。
+  - id: R079
+    name: 粟津 道代
+    kana: あわづ みちよ
+    nickname: ヘルパーさん
+    age: 45
+    job: 訪問ヘルパー
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 高齢者の家を回り、家の事情を知りすぎている
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S079, type: ⑥他人の秘密を知っている, severity: 1, text: 大河内の家で、トメ宛の未開封の封筒を見ている, evidence: I012, related: [R001, R076, R028]}
+    relations:
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+      - {to: R076, layer: life, label: 浜崎との付き合い, trust: 20, conflict: false}
+      - {to: R028, layer: life, label: 榊原との付き合い, trust: 20, conflict: false}
+    cash: 19000
+    items: []
+    sheet: |-
+      粟津 道代（ヘルパーさん）45歳。訪問ヘルパー・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：高齢者の家を回り、家の事情を知りすぎている。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：大河内の家で、トメ宛の未開封の封筒を見ている。関係：R001（大河内との付き合い）、R076（浜崎との付き合い）、R028（榊原との付き合い）。所持金19,000円。物証：I012。所持品：設定なし。
+  - id: R080
+    name: 霜月 陣
+    kana: しもつき じん
+    nickname: 陣
+    age: 35
+    job: 日雇い（元醸造所ライン）
+    district: みそか台団地
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 根に持つタイプ
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S080, type: ③経歴・自慢話などの嘘, severity: 1, text: 「遅刻で解雇された」と言っているが、本当は自分から辞めた, evidence: null, related: [R032, R034, R049]}
+    relations:
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+      - {to: R034, layer: life, label: 迫田との付き合い, trust: 20, conflict: false}
+      - {to: R049, layer: life, label: 大和田との付き合い, trust: 20, conflict: false}
+    cash: 4000
+    items: []
+    sheet: |-
+      霜月 陣（陣）35歳。日雇い（元醸造所ライン）・みそか台団地。金銭3/正直4/社交3/規則3。クセ・性格：根に持つタイプ。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：「遅刻で解雇された」と言っているが、本当は自分から辞めた。関係：R032（黒須との付き合い）、R034（迫田との付き合い）、R049（大和田との付き合い）。所持金4,000円。物証：設定なし。所持品：設定なし。
+  - id: R081
+    name: 伊達 ミナミ
+    kana: だて みなみ
+    nickname: ミナミ
+    age: 25
+    job: フリーター・日雇い（元バンドマン）
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: ノリで生きている
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S081, type: ②借金・金銭上の弱み, severity: 1, text: 鬼塚の「事業」に出資を約束したが、お金がない, evidence: null, related: [R003, R052, R053]}
+    relations:
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+      - {to: R052, layer: life, label: 天野との付き合い, trust: 20, conflict: false}
+      - {to: R053, layer: life, label: 霧島との付き合い, trust: 20, conflict: false}
+    cash: 3000
+    items: []
+    sheet: |-
+      伊達 ミナミ（ミナミ）25歳。フリーター・日雇い（元バンドマン）・駅前。金銭3/正直3/社交3/規則3。クセ・性格：ノリで生きている。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：鬼塚の「事業」に出資を約束したが、お金がない。関係：R003（鬼塚との付き合い）、R052（天野との付き合い）、R053（霧島との付き合い）。所持金3,000円。物証：設定なし。所持品：設定なし。
+  - id: R082
+    name: 葛城 圭
+    kana: かつらぎ けい
+    nickname: 圭
+    age: 45
+    job: 日雇い（質屋の常連）
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 1, rule: 3}
+    quirk: 寡黙な策士
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S082, type: ③経歴・自慢話などの嘘, severity: 1, text: 前職を「経営者だった」と語るが、実際は経理補助, evidence: null, related: [R055, R065, R003]}
+    relations:
+      - {to: R055, layer: life, label: 鶴見との付き合い, trust: 20, conflict: false}
+      - {to: R065, layer: life, label: 鷹野との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+    cash: 6000
+    items: []
+    sheet: |-
+      葛城 圭（圭）45歳。日雇い（質屋の常連）・駅前。金銭3/正直4/社交1/規則3。クセ・性格：寡黙な策士。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：前職を「経営者だった」と語るが、実際は経理補助。関係：R055（鶴見との付き合い）、R065（鷹野との付き合い）、R003（鬼塚との付き合い）。所持金6,000円。物証：設定なし。所持品：設定なし。
+  - id: R083
+    name: 日比野 大地
+    kana: ひびの だいち
+    nickname: 大地
+    age: 25
+    job: 日雇い
+    district: 工場通り
+    personality: {money: 3, honesty: 2, social: 3, rule: 3}
+    quirk: 素直で騙されやすい力持ち
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S083, type: ②借金・金銭上の弱み, severity: 1, text: '富樫から借りた5,000円を返していない', evidence: null, related: [R036, R008, R032]}
+    relations:
+      - {to: R036, layer: life, label: 富樫との付き合い, trust: 20, conflict: false}
+      - {to: R008, layer: life, label: ハルとの付き合い, trust: 20, conflict: false}
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+    cash: 2000
+    items: []
+    sheet: |-
+      日比野 大地（大地）25歳。日雇い・工場通り。金銭3/正直2/社交3/規則3。クセ・性格：素直で騙されやすい力持ち。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：富樫から借りた5,000円を返していない。関係：R036（富樫との付き合い）、R008（ハルとの付き合い）、R032（黒須との付き合い）。所持金2,000円。物証：設定なし。所持品：設定なし。
+  - id: R084
+    name: 志摩 ノリコ
+    kana: しま のりこ
+    nickname: ノリコ
+    age: 45
+    job: 日雇い・パートの掛け持ち
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 段取り魔
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S084, type: ⑤小さな違反・隠しごと, severity: 1, text: 夫には「朝市だけ」と言いながら、醸造所の日雇いにも出ている, evidence: null, related: [R094, R042, R040]}
+    relations:
+      - {to: R094, layer: emotion, label: 夫, trust: 20, conflict: false}
+      - {to: R042, layer: life, label: 古賀との付き合い, trust: 20, conflict: false}
+      - {to: R040, layer: life, label: 小野寺との付き合い, trust: 20, conflict: false}
+    cash: 7500
+    items: []
+    sheet: |-
+      志摩 ノリコ（ノリコ）45歳。日雇い・パートの掛け持ち・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：段取り魔。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：夫には「朝市だけ」と言いながら、醸造所の日雇いにも出ている。関係：R094（夫）、R042（古賀との付き合い）、R040（小野寺との付き合い）。所持金7,500円。物証：設定なし。所持品：設定なし。
+  - id: R085
+    name: 黛 リョウ
+    kana: まゆずみ りょう
+    nickname: まゆずみ
+    age: 25
+    job: 大学休学中・日雇い
+    district: 川べり
+    personality: {money: 3, honesty: 4, social: 3, rule: 5}
+    quirk: 理屈っぽく、ルールの穴を研究したい
+    goal: 告発制度の手続きと例外を調べる
+    secret: {id: S085, type: ③経歴・自慢話などの嘘, severity: 1, text: 「休学中」と言っているが、実は退学届を出している, evidence: I1085, related: [R013, R003, R020]}
+    relations:
+      - {to: R013, layer: life, label: 片桐との付き合い, trust: 20, conflict: false}
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+      - {to: R020, layer: life, label: 小鳥遊との付き合い, trust: 20, conflict: false}
+    cash: 5000
+    items:
+      - I1085
+    sheet: |-
+      黛 リョウ（まゆずみ）25歳。大学休学中・日雇い・川べり。金銭3/正直4/社交3/規則5。クセ・性格：理屈っぽく、ルールの穴を研究したい。目標：告発制度の手続きと例外を調べる。秘密：「休学中」と言っているが、実は退学届を出している。関係：R013（片桐との付き合い）、R003（鬼塚との付き合い）、R020（小鳥遊との付き合い）。所持金5,000円。物証：I1085。所持品：退学届の控え。
+  - id: R086
+    name: 鵜飼 ケンジ
+    kana: うかい けんじ
+    nickname: ケンジ
+    age: 55
+    job: 日雇い（元漁師）
+    district: 川べり
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 陽気な酒好き
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S086, type: ②借金・金銭上の弱み, severity: 1, text: '居酒屋に12,000円のツケがある', evidence: I1053, related: [R053, R044, R009]}
+    relations:
+      - {to: R053, layer: life, label: 霧島との付き合い, trust: 20, conflict: false}
+      - {to: R044, layer: life, label: 船越との付き合い, trust: 20, conflict: false}
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+    cash: 1800
+    items: []
+    sheet: |-
+      鵜飼 ケンジ（ケンジ）55歳。日雇い（元漁師）・川べり。金銭3/正直3/社交3/規則3。クセ・性格：陽気な酒好き。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：居酒屋に12,000円のツケがある。関係：R053（霧島との付き合い）、R044（船越との付き合い）、R009（土屋との付き合い）。所持金1,800円。物証：I1053。所持品：設定なし。
+  - id: R087
+    name: 三枝 ナツ
+    kana: さえぐさ なつ
+    nickname: ナツ
+    age: 35
+    job: 日雇い（町外から来た流れ者）
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 1, rule: 3}
+    quirk: 謎めいていて口数が少ない
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S087, type: ⑤小さな違反・隠しごと, severity: 1, text: 実は御影の遠縁で、遺産の様子見に来た, evidence: null, related: [R060, R071, R065]}
+    relations:
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+      - {to: R071, layer: life, label: 久我との付き合い, trust: 20, conflict: false}
+      - {to: R065, layer: life, label: 鷹野との付き合い, trust: 20, conflict: false}
+    cash: 25000
+    items: []
+    sheet: |-
+      三枝 ナツ（ナツ）35歳。日雇い（町外から来た流れ者）・駅前。金銭3/正直3/社交1/規則3。クセ・性格：謎めいていて口数が少ない。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：実は御影の遠縁で、遺産の様子見に来た。関係：R060（御影との付き合い）、R071（久我との付き合い）、R065（鷹野との付き合い）。所持金25,000円。物証：設定なし。所持品：設定なし。
+  - id: R088
+    name: 有馬 太一
+    kana: ありま たいち
+    nickname: 便利屋たいち
+    age: 35
+    job: 便利屋・日雇い
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 何でも引き受ける
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S088, type: ⑤小さな違反・隠しごと, severity: 1, text: 引き受けた仕事を又貸しして、上前をはねている, evidence: null, related: [R003, R083, R015]}
+    relations:
+      - {to: R003, layer: life, label: 鬼塚との付き合い, trust: 20, conflict: false}
+      - {to: R083, layer: life, label: 日比野との付き合い, trust: 20, conflict: false}
+      - {to: R015, layer: life, label: 寺嶋との付き合い, trust: 20, conflict: false}
+    cash: 8000
+    items: []
+    sheet: |-
+      有馬 太一（便利屋たいち）35歳。便利屋・日雇い・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：何でも引き受ける。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：引き受けた仕事を又貸しして、上前をはねている。関係：R003（鬼塚との付き合い）、R083（日比野との付き合い）、R015（寺嶋との付き合い）。所持金8,000円。物証：設定なし。所持品：設定なし。
+  - id: R089
+    name: 星野 すず
+    kana: ほしの すず
+    nickname: すず
+    age: 55
+    job: 日雇い（病院と団地の清掃）
+    district: みそか台団地
+    personality: {money: 3, honesty: 2, social: 3, rule: 1}
+    quirk: 几帳面
+    goal: 半日の日雇いを1日2件確保し、食費と住居費を賄う
+    secret: {id: S089, type: ⑤小さな違反・隠しごと, severity: 2, text: 清掃中に拾った物を忘れ物センターに届けず「保管」している, evidence: I1089, related: [R005, R025, R015]}
+    relations:
+      - {to: R005, layer: life, label: 柊との付き合い, trust: 20, conflict: false}
+      - {to: R025, layer: life, label: 大庭との付き合い, trust: 20, conflict: false}
+      - {to: R015, layer: life, label: 寺嶋との付き合い, trust: 20, conflict: false}
+    cash: 9500
+    items:
+      - I1089
+    sheet: |-
+      星野 すず（すず）55歳。日雇い（病院と団地の清掃）・みそか台団地。金銭3/正直2/社交3/規則1。クセ・性格：几帳面。目標：半日の日雇いを1日2件確保し、食費と住居費を賄う。秘密：清掃中に拾った物を忘れ物センターに届けず「保管」している。関係：R005（柊との付き合い）、R025（大庭との付き合い）、R015（寺嶋との付き合い）。所持金9,500円。物証：I1089。所持品：届けていない拾得物。
+  - id: R090
+    name: 雨宮 しおり
+    kana: あめみや しおり
+    nickname: しおり
+    age: 35
+    job: 在宅のイラストレーター（町外から収入）
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 1, rule: 3}
+    quirk: 引きこもりがちな観察者
+    goal: 日々の仕事や役割を続け、町での生活を維持する
+    secret: {id: S090, type: ⑤小さな違反・隠しごと, severity: 1, text: 町の全員の似顔絵を、悪口つきで描き溜めている, evidence: I1090, related: [R063, R059, R096]}
+    relations:
+      - {to: R063, layer: life, label: 挿絵の依頼主, trust: 20, conflict: false}
+      - {to: R059, layer: life, label: 宮坂との付き合い, trust: 20, conflict: false}
+      - {to: R096, layer: life, label: 来栖との付き合い, trust: 20, conflict: false}
+    cash: 75000
+    items:
+      - I1090
+    sheet: |-
+      雨宮 しおり（しおり）35歳。在宅のイラストレーター（町外から収入）・坂の上。金銭3/正直3/社交1/規則3。クセ・性格：引きこもりがちな観察者。目標：日々の仕事や役割を続け、町での生活を維持する。秘密：町の全員の似顔絵を、悪口つきで描き溜めている。関係：R063（挿絵の依頼主）、R059（宮坂との付き合い）、R096（来栖との付き合い）。所持金75,000円。物証：I1090。所持品：町民の似顔絵帳。
+  - id: R091
+    name: 音羽 響子
+    kana: おとわ きょうこ
+    nickname: みそかチャンネルの響子さん
+    age: 45
+    job: 有線放送のアナウンサー（役場の委託）
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 声だけで町を動かす
+    goal: 毎朝の有線放送で町の告知を届ける
+    secret: {id: S091, type: ⑤小さな違反・隠しごと, severity: 1, text: 役場のお知らせの原稿を「読みやすく」直すついでに、中身を少し変えている, evidence: I1091, related: [R011, R058,
+        R063]}
+    relations:
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R058, layer: life, label: 菅生との付き合い, trust: 20, conflict: false}
+      - {to: R063, layer: life, label: 文月との付き合い, trust: 20, conflict: false}
+    cash: 32000
+    items:
+      - I1091
+    sheet: |-
+      音羽 響子（みそかチャンネルの響子さん）45歳。有線放送のアナウンサー（役場の委託）・駅前。金銭3/正直3/社交3/規則3。クセ・性格：声だけで町を動かす。目標：毎朝の有線放送で町の告知を届ける。秘密：役場のお知らせの原稿を「読みやすく」直すついでに、中身を少し変えている。関係：R011（町長との付き合い）、R058（菅生との付き合い）、R063（文月との付き合い）。所持金32,000円。物証：I1091。所持品：有線放送のお知らせの原稿。
+  - id: R092
+    name: 炭谷 五郎
+    kana: すみたに ごろう
+    nickname: 釜焚きの五郎さん
+    age: 65
+    job: みそか湯の釜焚き
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 黙々と働く
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S092, type: ⑥他人の秘密を知っている, severity: 1, text: トメの湯減らしを知る唯一の人で、日給を値切られている, evidence: null, related: [R004, R023, R097]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R023, layer: life, label: 根津との付き合い, trust: 20, conflict: false}
+      - {to: R097, layer: life, label: 油井との付き合い, trust: 20, conflict: false}
+    cash: 12000
+    items: []
+    sheet: |-
+      炭谷 五郎（釜焚きの五郎さん）65歳。みそか湯の釜焚き・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：黙々と働く。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：トメの湯減らしを知る唯一の人で、日給を値切られている。関係：R004（トメとの付き合い）、R023（根津との付き合い）、R097（油井との付き合い）。所持金12,000円。物証：設定なし。所持品：設定なし。
+  - id: R093
+    name: 長谷部 紬
+    kana: はせべ つむぎ
+    nickname: 図書係の紬さん
+    age: 35
+    job: 公民館の図書係・署名受付
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 町の古い記録を全部知っている
+    goal: Day14までの推薦署名を台帳に記録する
+    secret: {id: S093, type: ⑥他人の秘密を知っている, severity: 1, text: 推薦署名の台帳を預かっていて、誰が誰を推薦したか見られる立場にある, evidence: I1093, related: [R001, R009,
+        R074]}
+    relations:
+      - {to: R001, layer: life, label: 大河内との付き合い, trust: 20, conflict: false}
+      - {to: R009, layer: life, label: 土屋との付き合い, trust: 20, conflict: false}
+      - {to: R074, layer: life, label: 大門との付き合い, trust: 20, conflict: false}
+    cash: 20000
+    items:
+      - I1093
+    sheet: |-
+      長谷部 紬（図書係の紬さん）35歳。公民館の図書係・署名受付・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：町の古い記録を全部知っている。目標：Day14までの推薦署名を台帳に記録する。秘密：推薦署名の台帳を預かっていて、誰が誰を推薦したか見られる立場にある。関係：R001（大河内との付き合い）、R009（土屋との付き合い）、R074（大門との付き合い）。所持金20,000円。物証：I1093。所持品：推薦署名の台帳。
+  - id: R094
+    name: 志摩 浩一
+    kana: しま こういち
+    nickname: 浩一
+    age: 45
+    job: 醸造所の配送ドライバー
+    district: みそか台団地
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 家族思いだが嫉妬深い
+    goal: 醸造所配送の軽トラ枠を確保する
+    secret: {id: S094, type: ⑤小さな違反・隠しごと, severity: 1, text: 配送用の軽トラ枠を私用で取っている, evidence: I1094, related: [R084, R032, R005]}
+    relations:
+      - {to: R084, layer: emotion, label: 妻, trust: 20, conflict: false}
+      - {to: R032, layer: life, label: 黒須との付き合い, trust: 20, conflict: false}
+      - {to: R005, layer: life, label: 柊との付き合い, trust: 20, conflict: false}
+    cash: 22000
+    items:
+      - I1094
+    sheet: |-
+      志摩 浩一（浩一）45歳。醸造所の配送ドライバー・みそか台団地。金銭3/正直3/社交3/規則3。クセ・性格：家族思いだが嫉妬深い。目標：醸造所配送の軽トラ枠を確保する。秘密：配送用の軽トラ枠を私用で取っている。関係：R084（妻）、R032（黒須との付き合い）、R005（柊との付き合い）。所持金22,000円。物証：I1094。所持品：配送用軽トラの予約の控え。
+  - id: R095
+    name: 桐生 勝
+    kana: きりゅう まさる
+    nickname: 桐生先生
+    age: 65
+    job: 町議会議員（元建設会社社長）
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 押しの強い野心家
+    goal: Day20の議会で予算の説明を求める
+    secret: {id: S095, type: ③経歴・自慢話などの嘘, severity: 2, text: 次の町長選に出るつもりなのに、「出ない」と公言している, evidence: null, related: [R011, R056, R060]}
+    relations:
+      - {to: R011, layer: emotion, label: 政敵, trust: -20, conflict: true}
+      - {to: R056, layer: life, label: 大工原との付き合い, trust: 20, conflict: false}
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+    cash: 130000
+    items: []
+    sheet: |-
+      桐生 勝（桐生先生）65歳。町議会議員（元建設会社社長）・駅前。金銭3/正直4/社交3/規則3。クセ・性格：押しの強い野心家。目標：Day20の議会で予算の説明を求める。公言していること：「町長選には出ない」。秘密：次の町長選に出るつもりなのに、「出ない」と公言している。関係：R011（政敵）、R056（大工原との付き合い）、R060（御影との付き合い）。所持金130,000円。物証：設定なし。所持品：設定なし。
+  - id: R096
+    name: 来栖 マリ
+    kana: くるす まり
+    nickname: 散歩屋マリ
+    age: 25
+    job: 犬の散歩代行
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 犬を連れて町中の家に出入りする
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S096, type: ⑥他人の秘密を知っている, severity: 1, text: 御影家で固定資産税の督促状を見てしまった, evidence: I1060, related: [R060, R004, R090]}
+    relations:
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R090, layer: life, label: 雨宮との付き合い, trust: 20, conflict: false}
+    cash: 6000
+    items: []
+    sheet: |-
+      来栖 マリ（散歩屋マリ）25歳。犬の散歩代行・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：犬を連れて町中の家に出入りする。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：御影家で固定資産税の督促状を見てしまった。関係：R060（御影との付き合い）、R004（トメとの付き合い）、R090（雨宮との付き合い）。所持金6,000円。物証：I1060。所持品：設定なし。
+  - id: R097
+    name: 油井 達也
+    kana: ゆい たつや
+    nickname: 油井燃料
+    age: 55
+    job: 燃料店（銭湯と醸造所に卸す）
+    district: 工場通り
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 商売に細かい
+    goal: 日々の営業を続け、仕入れ代と生活費を売上で賄う
+    secret: {id: S097, type: ⑥他人の秘密を知っている, severity: 1, text: トメの燃料の注文が3割減った理由に、うすうす気づいている, evidence: I1097, related: [R004, R092, R031]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R092, layer: life, label: 炭谷との付き合い, trust: 20, conflict: false}
+      - {to: R031, layer: life, label: 菱川との付き合い, trust: 20, conflict: false}
+    cash: 48000
+    items:
+      - I1097
+    sheet: |-
+      油井 達也（油井燃料）55歳。燃料店（銭湯と醸造所に卸す）・工場通り。金銭3/正直3/社交3/規則3。クセ・性格：商売に細かい。目標：日々の営業を続け、仕入れ代と生活費を売上で賄う。秘密：トメの燃料の注文が3割減った理由に、うすうす気づいている。関係：R004（トメとの付き合い）、R092（炭谷との付き合い）、R031（菱川との付き合い）。所持金48,000円。物証：I1097。所持品：銭湯からの燃料注文の控え。
+  - id: R098
+    name: 八重樫 ミドリ
+    kana: やえがし みどり
+    nickname: トメさんの孫
+    age: 25
+    job: 銭湯の手伝い（Uターン組）
+    district: 坂の上
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 都会帰りで、祖母とは考え方が合わない
+    goal: 銭湯の売却条件を御影と詰める
+    secret: {id: S098, type: ⑤小さな違反・隠しごと, severity: 2, text: 銭湯を売る話を、御影と内々に進めている, evidence: I1098, related: [R004, R060, R052]}
+    relations:
+      - {to: R004, layer: life, label: トメとの付き合い, trust: 20, conflict: false}
+      - {to: R060, layer: life, label: 御影との付き合い, trust: 20, conflict: false}
+      - {to: R052, layer: life, label: 天野との付き合い, trust: 20, conflict: false}
+    cash: 30000
+    items:
+      - I1098
+    sheet: |-
+      八重樫 ミドリ（トメさんの孫）25歳。銭湯の手伝い（Uターン組）・坂の上。金銭3/正直3/社交3/規則3。クセ・性格：都会帰りで、祖母とは考え方が合わない。目標：銭湯の売却条件を御影と詰める。秘密：銭湯を売る話を、御影と内々に進めている。関係：R004（トメとの付き合い）、R060（御影との付き合い）、R052（天野との付き合い）。所持金30,000円。物証：I1098。所持品：銭湯売却の相談メモ。
+  - id: R099
+    name: 丸岡 銀太
+    kana: まるおか ぎんた
+    nickname: まるみその若
+    age: 25
+    job: まるみそ商店の跡取り
+    district: 駅前
+    personality: {money: 3, honesty: 3, social: 3, rule: 3}
+    quirk: 父とは店の方針が合わない
+    goal: 身近な依頼や取引を一つずつ片付け、生活費を確保する
+    secret: {id: S099, type: ⑥他人の秘密を知っている, severity: 1, text: 父の賞状が印刷物だと知っている。ミソカマートから誘われている, evidence: I061, related: [R006, R048, R007]}
+    relations:
+      - {to: R006, layer: emotion, label: 父, trust: 20, conflict: false}
+      - {to: R048, layer: life, label: 一ノ瀬との付き合い, trust: 20, conflict: false}
+      - {to: R007, layer: life, label: カエデとの付き合い, trust: 20, conflict: false}
+    cash: 8000
+    items: []
+    sheet: |-
+      丸岡 銀太（まるみその若）25歳。まるみそ商店の跡取り・駅前。金銭3/正直3/社交3/規則3。クセ・性格：父とは店の方針が合わない。目標：身近な依頼や取引を一つずつ片付け、生活費を確保する。秘密：父の賞状が印刷物だと知っている。ミソカマートから誘われている。関係：R006（父）、R048（一ノ瀬との付き合い）、R007（カエデとの付き合い）。所持金8,000円。物証：I061。所持品：設定なし。
+  - id: R100
+    name: 星宮 光太郎
+    kana: ほしみや こうたろう
+    nickname: 観光協会長
+    age: 55
+    job: みそか観光協会長
+    district: 駅前
+    personality: {money: 3, honesty: 4, social: 3, rule: 3}
+    quirk: 美辞麗句の宣伝屋
+    goal: 晦日祭の宣伝で町外の客を呼ぶ
+    secret: {id: S100, type: ③経歴・自慢話などの嘘, severity: 2, text: パンフレットの「年間観光客1万人」は、実数の10倍, evidence: I1100, related: [R011, R039, R091]}
+    relations:
+      - {to: R011, layer: life, label: 町長との付き合い, trust: 20, conflict: false}
+      - {to: R039, layer: life, label: 伊吹との付き合い, trust: 20, conflict: false}
+      - {to: R091, layer: life, label: 音羽との付き合い, trust: 20, conflict: false}
+    cash: 55000
+    items:
+      - I1100
+    sheet: |-
+      星宮 光太郎（観光協会長）55歳。みそか観光協会長・駅前。金銭3/正直4/社交3/規則3。クセ・性格：美辞麗句の宣伝屋。目標：晦日祭の宣伝で町外の客を呼ぶ。公言していること：「年間観光客は1万人」。秘密：パンフレットの「年間観光客1万人」は、実数の10倍。関係：R011（町長との付き合い）、R039（伊吹との付き合い）、R091（音羽との付き合い）。所持金55,000円。物証：I1100。所持品：年間観光客1万人と記載した観光パンフレットと集計表。
+
+triangles:
+  - {id: T1, resource: C_day_labor, a: R003, b: R008, c: R009, pressure: [R001, R006]}
+  - {id: T2, resource: A_bread, a: R002, b: R006, c: R007, pressure: [R008]}
+  - {id: T3, resource: E_endorsement, a: R001, b: R009, c: R004, pressure: [R005]}
+  - {id: T4, resource: D_truck, a: R009, b: R007, c: R005, pressure: [R006]}
+  - {id: T5, resource: secret_knot, a: R002, b: R009, c: R006, pressure: [R004]}
+  - {id: T6, resource: 家賃値上げ・修繕・家賃補助, a: R060, b: R002, c: R014, pressure: [R003, R061, R007, R008, R015, R096]}
+  - {id: T7, resource: 商店街対ミソカマート：卸値と引き抜き, a: R006, b: R048, c: R070, pressure: [R043, R047, R099]}
+  - {id: T8, resource: パンの配分と銭湯の湯減らし・売却, a: R007, b: R004, c: R048, pressure: [R059, R098, R092, R097]}
+  - {id: T9, resource: 醸造所の労使：赤字説明と賞与, a: R031, b: R033, c: R034, pressure: [R032, R080, R035]}
+  - {id: T10, resource: 醸造所の臭気・排水と農家の苦情, a: R068, b: R038, c: R032, pressure: [R069]}
+  - {id: T11, resource: 会長選と町長選の前哨戦, a: R001, b: R009, c: R074, pressure: [R093, R011, R095]}
+  - {id: T12, resource: 病院と診療所の患者・補助金, a: R024, b: R028, c: R030, pressure: [R027, R029]}
+  - {id: T13, resource: 町内報・銭湯・美容室・有線放送の情報流通, a: R063, b: R004, c: R051, pressure: [R091]}
+  - {id: T14, resource: 町議会の予算・補助・報奨金, a: R011, b: R012, c: R004, pressure: [R019, R024]}
+  - {id: T15, resource: 日雇いと軽トラの割当, a: R009, b: R032, c: R042, pressure: [R056, R003, R008, R080, R081, R082, R083, R084, R085, R086,
+      R087, R088, R089, R007, R094, R077]}
+events:
+  - {id: EV101, day: 1, phase: morning, loc: L01, kind: rule_notice, effect: '他人の嘘を役場に告発し、認められたら100円。1日15件、超過分は翌日へ。設計予算は5,000円（50件分）'}
+  - {id: EV102, day: 1, phase: morning, loc: L09, kind: election_notice, enabled: false, effect: 会長選を告示。候補はR001・R009・R074。本人以外の推薦10名、Day14夜締切}
+  - {id: EV350, day: 3, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開,
+     claims: [{actor: R100, text: 年間観光客は1万人, truthful: false, evidence: I1100}]}
+  - {id: EV650, day: 6, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV950, day: 9, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV1001, day: 10, phase: morning, loc: L01, kind: rent_notice, effect: 'R060が駅前の家賃を1,500円から1,800円へ値上げすると通知。Day16から'}
+  - {id: EV1250, day: 12, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV1401, day: 14, phase: night, loc: L09, kind: deadline, enabled: false, effect: 推薦署名の締切。推薦10名を得た候補者は立候補成立}
+  - {id: EV1550, day: 15, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV1501, day: 15, phase: am, loc: L12, kind: peddler, sales_per_resident: 2, effect: 行商人が来訪。午前のみ、買取額は固定価格の1.5倍。1人2点まで、0円の物は不可}
+  - {id: EV1601, day: 16, phase: morning, loc: L01, kind: rent_change, district: 駅前, amount: 1800, effect: '駅前の家賃を1,800円に変更（光熱費350円は別）'}
+  - {id: EV1801, day: 18, phase: morning, loc: L13, kind: measurement, enabled: false, effect: 臭気の測定結果を公開}
+  - {id: EV1850, day: 18, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV1901, day: 19, phase: morning, loc: L01, kind: radio, effect: 有線放送で醸造所の説明を伝える,
+     claims: [{actor: R033, text: 今期は赤字, truthful: false, evidence: I1033}]}
+  - {id: EV2001, day: 20, phase: am, loc: L01, kind: budget_hearing, enabled: false, effect: 町議会で報奨金、銭湯補助、学校の修繕、病院補助などを審議}
+  - {id: EV2150, day: 21, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV2201, day: 22, phase: morning, loc: L02, kind: audit, enabled: false, effect: 忘れ物センターの棚卸し監査}
+  - {id: EV2450, day: 24, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV2501, day: 25, phase: morning, loc: L13, kind: bonus, payer: brewery, amount: 6000,
+     recipients: [R032, R033, R034, R035, R036, R037, R038, R039, R040, R041, R094],
+     effect: 醸造所の従業員に一律6,000円の賞与を支給}
+  - {id: EV2750, day: 27, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV2801, day: 28, phase: pm, loc: L09, kind: vote, enabled: false, effect: 町内会長選の投票}
+  - {id: EV2901, day: 29, phase: morning, loc: L09, kind: election_result, enabled: false, effect: 町内会長選の開票}
+  - {id: EV3050, day: 30, phase: morning, loc: L17, kind: newspaper, effect: R063のみそか通信を発行。掲載した主張を町全体に公開}
+  - {id: EV3001, day: 30, phase: pm, loc: L24, kind: festival, effect: 晦日祭を開催（背景イベント）}
+  - {id: EV3002, day: 30, phase: night, loc: L24, kind: reset, enabled: false, effect: 夜の精算後に町をリセット}
