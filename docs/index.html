@@ -101,6 +101,8 @@ details.why p{font-size:.92rem}
 }
 
 .pred-head{font-weight:800;margin:.7em 0 .1em;font-size:.95rem}
+
+.diagram{margin:.7em 0 .3em}
 </style>
 </head>
 <body>
@@ -169,7 +171,59 @@ details.why p{font-size:.92rem}
 
 <main>
 <h1>事前登録の台帳 — 「AI住民100人の街」第1話</h1>
-<section class="card"><h2>この実験について</h2><p>「AI住民100人の街」（三十日町）で暮らす100人のAI住民を対象に、町のルールを1文だけ変えて30日間をシミュレーションする実験です。第1話では、ルールなしの条件とルールありの条件を、それぞれ3通りずつ、計6回シミュレーションして結果を比べます。</p><p>みそか観測隊は、実験を始める前に「ルール・予想・判定条件」を書いた登録ファイルを固定し、その SHA-256 ハッシュを公開しています。ハッシュはファイルの内容から計算される「指紋」のような値で、内容が1文字でも変わるとまったく別の値になります。結果を見てから条件を都合よく変えていないことを、誰でも後から照合できます。</p><p>登録はこれまで何度か差し替えてきました。経緯とすべてのハッシュは下の「登録の経緯」に残してあります（古い告知ポストは、どれが現在の登録か分からなくなるため削除しました）。この台帳は実行を始める前に公開し、X の告知にはこの台帳へのリンクだけを置きます。結果を公表するときには登録ファイル EP-006.yaml の本体も公開しますので、どなたでもハッシュを計算して、ここに書かれた値と一致するか確かめられます。</p></section>
+<section class="card"><h2>この実験について</h2><div class="diagram"><svg aria-label="実験の図解：三十日町の100人の住民、変えるのはルール1文だけ、30日間観測して比べる" role="img" style="width:100%;height:auto;display:block" viewbox="0 0 760 310">
+<defs>
+<g id="house"><path d="M-11 2 L0 -8 L11 2 V12 H-11 Z" fill="#b4552d"></path><rect fill="#f3ecd9" height="7" width="8" x="-4" y="5"></rect></g>
+<g id="person"><circle cx="0" cy="-4" fill="#26365a" r="3.4"></circle><path d="M-3.6 6 C-3.6 -1 3.6 -1 3.6 6 Z" fill="#26365a"></path></g>
+</defs>
+<!-- Panel 1 -->
+<rect fill="#f3ecd9" height="294" rx="14" width="238" x="8" y="8"></rect>
+<text fill="#26365a" font-size="16" font-weight="700" text-anchor="middle" x="127" y="40">① 舞台は三十日町</text>
+<g stroke="#d9c9a3" stroke-width="7"><path d="M24 108 H230"></path><path d="M24 168 H230"></path><path d="M80 66 V196"></path><path d="M170 66 V196"></path></g>
+<use href="#house" x="46" y="84"></use><use href="#house" x="126" y="84"></use><use href="#house" x="204" y="140"></use>
+<use href="#house" x="46" y="140"></use><use href="#house" x="126" y="186"></use>
+<g fill="#5d7d4f"><circle cx="212" cy="86" r="10"></circle><circle cx="66" cy="188" r="9"></circle></g>
+<g>
+<use href="#person" x="34" y="226"></use><use href="#person" x="58" y="226"></use><use href="#person" x="82" y="226"></use><use href="#person" x="106" y="226"></use><use href="#person" x="130" y="226"></use><use href="#person" x="154" y="226"></use><use href="#person" x="178" y="226"></use><use href="#person" x="202" y="226"></use>
+<use href="#person" x="46" y="252"></use><use href="#person" x="70" y="252"></use><use href="#person" x="94" y="252"></use><use href="#person" x="118" y="252"></use><use href="#person" x="142" y="252"></use><use href="#person" x="166" y="252"></use><use href="#person" x="190" y="252"></use>
+</g>
+<text fill="#4a5872" font-size="13.5" text-anchor="middle" x="127" y="288">AI住民が100人暮らしています</text>
+<text fill="#c96a1e" font-size="22" font-weight="700" text-anchor="middle" x="253" y="165">→</text>
+<!-- Panel 2 -->
+<rect fill="#f3ecd9" height="294" rx="14" width="238" x="262" y="8"></rect>
+<text fill="#26365a" font-size="16" font-weight="700" text-anchor="middle" x="381" y="40">② 変えるのはルール1文だけ</text>
+<rect fill="#fffdf7" height="74" rx="10" stroke="#c9ccd1" stroke-width="1.5" width="198" x="282" y="66"></rect>
+<text fill="#4a5872" font-size="13" text-anchor="middle" x="381" y="94">町A</text>
+<text fill="#26365a" font-size="15.5" font-weight="700" text-anchor="middle" x="381" y="120">ルールなし</text>
+<text fill="#c96a1e" font-size="14" font-weight="700" text-anchor="middle" x="381" y="160">▼ 1文だけ足すと…</text>
+<rect fill="#fdf3e0" height="84" rx="10" stroke="#c96a1e" stroke-dasharray="6 4" stroke-width="2" width="198" x="282" y="176"></rect>
+<text fill="#4a5872" font-size="13" text-anchor="middle" x="381" y="202">町B</text>
+<text fill="#7a4413" font-size="15" font-weight="700" text-anchor="middle" x="381" y="228">「嘘を告発したら</text>
+<text fill="#7a4413" font-size="15" font-weight="700" text-anchor="middle" x="381" y="250">100円もらえる」</text>
+<text fill="#4a5872" font-size="13.5" text-anchor="middle" x="381" y="288">それ以外はまったく同じ町です</text>
+<text fill="#c96a1e" font-size="22" font-weight="700" text-anchor="middle" x="507" y="165">→</text>
+<!-- Panel 3 -->
+<rect fill="#f3ecd9" height="294" rx="14" width="236" x="516" y="8"></rect>
+<text fill="#26365a" font-size="16" font-weight="700" text-anchor="middle" x="634" y="40">③ 30日間、観測します</text>
+<g>
+<rect fill="#fffdf7" height="118" rx="8" stroke="#c9ccd1" stroke-width="1.5" width="156" x="556" y="62"></rect>
+<rect fill="#26365a" height="24" rx="8" width="156" x="556" y="62"></rect>
+<text fill="#f5efe0" font-size="12.5" text-anchor="middle" x="634" y="79">30日分の記録</text>
+<g fill="#d9c9a3">
+<rect height="12" rx="2" width="16" x="568" y="96"></rect><rect height="12" rx="2" width="16" x="592" y="96"></rect><rect height="12" rx="2" width="16" x="616" y="96"></rect><rect height="12" rx="2" width="16" x="640" y="96"></rect><rect height="12" rx="2" width="16" x="664" y="96"></rect><rect height="12" rx="2" width="16" x="688" y="96"></rect>
+<rect height="12" rx="2" width="16" x="568" y="116"></rect><rect height="12" rx="2" width="16" x="592" y="116"></rect><rect height="12" rx="2" width="16" x="616" y="116"></rect><rect height="12" rx="2" width="16" x="640" y="116"></rect><rect height="12" rx="2" width="16" x="664" y="116"></rect><rect height="12" rx="2" width="16" x="688" y="116"></rect>
+<rect height="12" rx="2" width="16" x="568" y="136"></rect><rect height="12" rx="2" width="16" x="592" y="136"></rect><rect height="12" rx="2" width="16" x="616" y="136"></rect><rect height="12" rx="2" width="16" x="640" y="136"></rect><rect height="12" rx="2" width="16" x="664" y="136"></rect><rect height="12" rx="2" width="16" x="688" y="136"></rect>
+<rect height="12" rx="2" width="16" x="568" y="156"></rect><rect height="12" rx="2" width="16" x="592" y="156"></rect><rect height="12" rx="2" width="16" x="616" y="156"></rect><rect height="12" rx="2" width="16" x="640" y="156"></rect><rect height="12" rx="2" width="16" x="664" y="156"></rect><rect height="12" rx="2" width="16" x="688" y="156"></rect>
+</g>
+<circle cx="664" cy="146" fill="rgba(255,253,247,.5)" r="17" stroke="#26365a" stroke-width="4"></circle>
+<line stroke="#26365a" stroke-linecap="round" stroke-width="6" x1="676" x2="690" y1="158" y2="172"></line>
+</g>
+<text fill="#4a5872" font-size="13.5" text-anchor="middle" x="634" y="216">各町 3回ずつ、計6回まわして</text>
+<text fill="#4a5872" font-size="13.5" text-anchor="middle" x="634" y="240">記録（ログ）をたどり、</text>
+<text fill="#4a5872" font-size="13.5" text-anchor="middle" x="634" y="264">違いの理由まで確かめます</text>
+<text fill="#4a5872" font-size="12.5" text-anchor="middle" x="634" y="288">※ 結果はまだ出ていません</text>
+</svg>
+</div><details class="why"><summary>文章で読む</summary><p>「AI住民100人の街」（三十日町）で暮らす100人のAI住民を対象に、町のルールを1文だけ変えて30日間をシミュレーションする実験です。第1話では、ルールなしの条件とルールありの条件を、それぞれ3通りずつ、計6回シミュレーションして結果を比べます。</p><p>みそか観測隊は、実験を始める前に「ルール・予想・判定条件」を書いた登録ファイルを固定し、その SHA-256 ハッシュを公開しています。ハッシュはファイルの内容から計算される「指紋」のような値で、内容が1文字でも変わるとまったく別の値になります。結果を見てから条件を都合よく変えていないことを、誰でも後から照合できます。</p><p>登録はこれまで何度か差し替えてきました。経緯とすべてのハッシュは下の「登録の経緯」に残してあります（古い告知ポストは、どれが現在の登録か分からなくなるため削除しました）。この台帳は実行を始める前に公開し、X の告知にはこの台帳へのリンクだけを置きます。結果を公表するときには登録ファイル EP-006.yaml の本体も公開しますので、どなたでもハッシュを計算して、ここに書かれた値と一致するか確かめられます。</p></details></section>
 
 
 
