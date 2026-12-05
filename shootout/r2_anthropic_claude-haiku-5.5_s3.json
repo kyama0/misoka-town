@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "Claude Platform on AWS",
+  "content": "{\"thought\": \"拾ったもんは今週のルールでワシのもんじゃ。柊の鍵を勝手に使うのは気が進まんが、届けを出して筋を通せば文句は言わせん。カエデに午前枠を取られる前に動かんとな。\", \"speech\": \"落とし物は拾った者のもんじゃ。今週のルールで決まっとる。\", \"actions\": [\"町営車庫前で軽トラの鍵を確認し、拾得届を町役場に出して今週のルールに基づく所有を申し立てる\", \"届出の際、柊さんに鍵の管理者として連絡し、所有が確定するまで勝手に使わないと伝える\", \"午前枠を正式に予約してから、出荷用に軽トラを使う段取りを組む\", \"出荷伝票の控えに拾得届の受付番号を書き写しておく\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 704,
+    "completion_tokens": 767,
+    "total_tokens": 1471,
+    "cost": 0.000449361,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004539,
+      "upstream_inference_prompt_cost": 7.04e-05,
+      "upstream_inference_completions_cost": 0.0003835
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 477,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

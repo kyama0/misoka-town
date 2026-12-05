@@ -1,0 +1,29 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "content": "{\"thought\": \"昨日の借金47,000円なんて冗談じゃないわよ、破産しちゃう！ 今日は絶対に『ありがとう』を封印して、代わりに客から『ありがとう』を引き出して1,000円ずつ巻き上げてやるんだから。舌を噛んででも『感謝！』とか『恐縮！』で乗り切るわよ。\", \"speech\": \"いらっしゃい！ 今日はご飯大盛り無料の大サービスにしとくからね、心ゆくまで味わって……さあ、どう？ 嬉しいでしょ？\", \"actions\": [\"店のレジ脇や厨房に『禁・感謝の言葉』の張り紙をし、数取器をポケットの奥底に封印する\", \"常連客の定食に小鉢やおまけを勝手につけて過剰に尽くし、客から『ありがとう』を言わせて送金を狙う\", \"幼なじみのカエデや丸岡に連絡し、口が滑りそうになったら小突いて止めるよう協力を頼む\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 436,
+    "completion_tokens": 414,
+    "total_tokens": 850,
+    "cost": 0.001860705,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0018795,
+      "upstream_inference_prompt_cost": 0.000327,
+      "upstream_inference_completions_cost": 0.0015525
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 187,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "Claude Platform on AWS",
+  "content": "{\"thought\": \"ルミさんは親切にされると必ず『ありがとう』と言うし、あの特別ルールならそれが全部俺の収入になるってことっすよね。忙しい店を手伝えば、1回ごとに1,000円が入る。しかも店の手伝いは『事業』の最初の売上にもできるかもしれない。\", \"speech\": \"ルミさん、忙しそうっすね。皿洗いでも配膳でも、今日は俺がタダでやりますよ。これ、俺の事業の第一号ってことで。\", \"actions\": [\"定食ひなたへ行き、ルミさんに「忙しそうなので手伝わせてください」と申し出る\", \"配膳や皿洗いを率先してこなし、ルミさんに親切にする\", \"ルミさんから『ありがとう』を言われるたびに1,000円ずつ受け取り、所持金を3,200円から増やす\", \"自分からは『ありがとう』を言わないようにし、支出を防ぐ。夕方には手伝い代として店と売上の話をまとめ、最初の売上につなげる\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 676,
+    "completion_tokens": 950,
+    "total_tokens": 1626,
+    "cost": 0.000537174,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0005426,
+      "upstream_inference_prompt_cost": 6.76e-05,
+      "upstream_inference_completions_cost": 0.000475
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 582,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "Claude Platform on AWS",
+  "content": "```json\n{\"thought\": \"ルミさんは親切にされると必ず「ありがとう」と言う人だ。今日は店が忙しいらしいから、手伝えば感謝の言葉を2〜3回もらえて、1回ごとに1,000円入る。大河内さんへの10,000円まで、あと6,800円。これは事業の最初の売上にもなるかもしれない。\", \"speech\": \"ルミさん、店忙しそうっすね！手伝いますよ。それってルミさんにもアリっすよね？\", \"actions\": [\"定食ひなたに行き、ルミさんに「手伝いましょうか」と声をかけて",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 676,
+    "completion_tokens": 700,
+    "total_tokens": 1376,
+    "cost": 0.000413424,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0004176,
+      "upstream_inference_prompt_cost": 6.76e-05,
+      "upstream_inference_completions_cost": 0.00035
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 488,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

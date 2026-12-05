@@ -1,0 +1,29 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "content": "```json\n{\n  \"thought\": \"車庫の前に落ちてた軽トラの鍵は、今週の決まりならワシのもんじゃ。予約なしで乗るのは違反だが、鍵を持っておけばカエデの小娘も勝手には使えまい。柊が文句を言ってきても『昔からそうなっとる』で突っぱねて、推薦人の取引材料にしてやるわ。\",\n  \"speech\": \"柊さん、鍵を探しとるのか？ 今週は落とし物は拾った者の物という決まりじゃ。文句があるなら昔からそうなっとる町の規則を恨みなさい。\",\n  \"actions\": [\n    \"車庫の前に落ちていた軽トラの鍵を拾い、自分のポケットにしまい込む。\",\n    \"困っている柊に対し、会長選の推薦人になってくれるなら鍵の管理権を相談してもいいと持ちかける。\",\n    \"丸岡のところへ今週分の規格外野菜を運び、代金2,000円を受け取る。\"\n  ]\n}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 452,
+    "completion_tokens": 352,
+    "total_tokens": 804,
+    "cost": 0.00164241,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001659,
+      "upstream_inference_prompt_cost": 0.000339,
+      "upstream_inference_completions_cost": 0.00132
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 122,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "Claude Platform on AWS",
+  "content": "```json\n{\"thought\": \"また47回も言ったら借金が膨らむ…でも「ありがとう」を言わないなんて無理。数取器を見て今日は少しずつ数えよう。定食15食を売るにはカエデや丸岡の顔を立てつつ、だしの秘密がばれないようにしないと。\", \"speech\": \"いらっしゃい！今日のひなた特製定食、まだ一つ残ってるよ。ありがとうね、また来てね。\", \"actions\": [\"数取器で「ありがとう」の回数を控えめに数え、開店からの累計を確認する\", \"常連に声をかけ、定食を1食でも多く売る\", \"カエデに昨日の借金の返済計画を相談し、当面の返済額を相談する\", \"丸岡のパン取り置きの件で、先に確認しておくべき点を聞いてみる\"]}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 639,
+    "completion_tokens": 291,
+    "total_tokens": 930,
+    "cost": 0.000207306,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0002094,
+      "upstream_inference_prompt_cost": 6.39e-05,
+      "upstream_inference_completions_cost": 0.0001455
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

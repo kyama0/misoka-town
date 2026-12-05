@@ -1,0 +1,29 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "content": "{\"thought\": \"これ、ルミさんに『ありがとう』って言わせまくれば秒で返済資金貯まるじゃん！　頼まれてもないのに店の前を掃除したり皿下げたりして、感謝の言葉を合法的にカツアゲしてやるっす。ついでにこれを俺の『業務改善コンサル事業』の初売上ってことにすれば一石二鳥っすね。\", \"speech\": \"ルミさん！それってボランティアで皿洗い手伝うのもアリっすよね？あ、お水も勝手に注いでおきました！\", \"actions\": [\"定食ひなたへ行き、頼まれてもいないのに店の前を掃き掃除してルミさんから『ありがとう』を引き出す\", \"忙しい店内に勝手に入り込み、客の水を注いだり膳を下げたりしてルミさんに何度も『ありがとう』と言わせる\", \"ルミさんから送金された金をカウントし、自作名刺の裏に『業務サポート売上』として記録してDay6の返済用に確保する\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 458,
+    "completion_tokens": 418,
+    "total_tokens": 876,
+    "cost": 0.00189189,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.001911,
+      "upstream_inference_prompt_cost": 0.0003435,
+      "upstream_inference_completions_cost": 0.0015675
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 187,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

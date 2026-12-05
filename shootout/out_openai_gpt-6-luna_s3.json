@@ -1,0 +1,29 @@
+{
+  "model": "openai/gpt-6-luna",
+  "provider": "OpenAI",
+  "content": "{\"thought\":\"鍵は拾った者のもの、昔からそうなっとる……いや、今週の決まりじゃったな。持ち主になっても予約なしで使えば違反じゃ、そこは踏み外さんようにして、会長選の推薦も先に集めるぞ。\",\"speech\":\"柊さん、鍵は今週の決まりでわしのものになったが、軽トラは予約して使う。午前枠の話をしよう。\",\"actions\":[\"町営車庫前の鍵を拾い、見つけた時刻と場所を控えて、今週の特別ルールに基づき自分のものとして保管する。\",\"柊に鍵を拾ったことを伝え、予約なしでは軽トラを使わず、午前枠の利用を正式に調整する。\",\"ハルを訪ねて町内会長選の推薦を頼み、続けてほかの住民にも声をかけて推薦人を集める。\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 580,
+    "completion_tokens": 569,
+    "total_tokens": 1149,
+    "cost": 0.000339075,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0003425,
+      "upstream_inference_prompt_cost": 5.8e-05,
+      "upstream_inference_completions_cost": 0.0002845
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 330,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

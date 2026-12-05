@@ -1,0 +1,17 @@
+あなたは「みそか観測隊」のメンバーで、シミュレーション基盤の実装担当です。作業場所は ~/workspace/misoka-town/ です。sim/ の現行コード（特に __main__.py の preregistration() と run_trial()、town_engine.py、openrouter.py、trial.py）と、凍結済みの preregistrations/PT-002.yaml を読んでください。
+
+【背景】
+- 事前登録 PT-002 が台帳に登録済みです（sha256: 372fa3ee3dc0e625df4a3c98e3cdb7ac79fe08f138fb92b2a2af9e988f679ab2）。このファイルは凍結済みなので絶対に変更しないでください。台帳（LEDGER.jsonl）も変更禁止です。
+- 現行の `run` コマンドは旧モックエンジン専用、`trial` コマンドは試走専用（TRIAL-* spec・control・先頭シードのみ）で、PT-002 の本番ラン（4条件×3シード、実LLM、行動レイヤー付きエンジン）を実行する経路がありません。
+
+【課題: pretest 実行経路を実装する】
+1. 新しいサブコマンド `pretest` を追加する: `python3 -m sim pretest --spec preregistrations/PT-002.yaml --backend openrouter --output runs/PT-002`
+2. 開始時に preregistration() で台帳ハッシュを検証する（不一致なら即終了）。spec の config に記録された町・プロンプト・エンジンのハッシュと現在のファイルが一致するかも検証し、不一致なら開始しない。
+3. spec の rules（control/finder/report/thanks）× seeds（101/102/103）の12ランを、試走で使った行動レイヤー付きエンジン（town_engine 系）で実行する。各ランの入力（町・外部イベント列）は同一シードの条件間で一致させ、入力ハッシュがペアで一致することを検証する（不一致のペアは無効として報告に明記）。
+4. 費用管理: ランごとに summary へ費用を記録し、累計が spec の budget_stop_usd_total ($5.0) に達したら以降のランを開始しない。1ラン上限 $0.50 は既存バックエンドの仕組みをそのまま使う。
+5. 欠落率が 5% を超えたランは「要再実行」として report に印を付ける（自動では再実行しない）。
+6. 集計 report.json に、条件×シードの事件数（種別内訳つき）、対照との差分（ペア差分）、費用合計、欠落率、無効ペアの有無を含める。
+7. 途中再開: 既に summary.json が存在し status が complete なランはスキップできるようにする（--resume フラグ）。長時間実行が中断されても続きから回せることが重要です。
+
+【検証方法】
+あなたの環境からは OpenRouter に接続できません。モックバックエンド（--backend mock）で12ランが通り、report.json の集計とペア検証が動くことを確認してください。実LLMでの本番実行はリーダーが行います。README に pretest の使い方を追記し、作成した実ファイルの一覧を報告の最後に貼ってください。

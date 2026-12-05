@@ -1,0 +1,9 @@
+experiment_id: PT-001
+rules:
+  control: ルールなし
+  finder: 落とし物は拾った人のものになる
+  report: 嘘を告発したら100円もらえる
+  thanks: 「ありがとう」を言うたびに1,000円が相手に強制送金される
+seeds: [101, 202, 303]
+predictions:
+metrics:

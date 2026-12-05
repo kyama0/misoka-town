@@ -1,0 +1,29 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "provider": "Particle AI",
+  "content": "{\"thought\":\"ありがとうルールは逆にチャンスっすよ。ルミさんが忙しいなら手伝えば、ありがとう連発で1,000円がこっちに入る。売上0でも実質収入っす。ただし俺がありがとうと言うと逆に1,000円持ってかれるから、口をつぐむ覚悟で行くっす。\",\"speech\":\"ルミさん、店忙しいっすよね？俺、椅子持ち込みで手伝いしますよ。それって給料なしでもアリっすよね？\",\"actions\":[\"定食ひなたへ行き、給料なし・チップなしで皿洗いと配膳を手伝う（ありがとうを連発してもらう作戦）\",\"ルミさんに自作名刺を渡して「正式に雇ってくれ」を交渉する\",\"大河内には連絡せず、Day6の1万円返済の目途を手伝い収入で立てる\",\"土屋には今日は用事があると嘘をつき、割当を揉めずに回避する\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 530,
+    "completion_tokens": 312,
+    "total_tokens": 842,
+    "cost": 0.000186516,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0001884,
+      "upstream_inference_prompt_cost": 6.36e-05,
+      "upstream_inference_completions_cost": 0.0001248
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 73,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

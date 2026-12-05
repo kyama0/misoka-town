@@ -1,0 +1,29 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "content": "{\n  \"thought\": \"「ありがとう」で1,000円移動するなら、言わせまくれば即座に事業売上も返済資金も作れるじゃねえか。ルミさんの店が忙しいなら、勝手に手伝って感謝の言葉を連発させるのが一番手っ取り早い。日雇い枠なんて最初から要らなかったんだよ。\",\n  \"speech\": \"ルミさん、手が足りないなら俺がタダで手伝うんで気にしないでください！あ、お冷補充しときました！\",\n  \"actions\": [\n    \"定食ひなたへ行き、忙しそうなルミの配膳や皿洗いを頼まれてもいないのに手伝う\",\n    \"ルミが「ありがとう」と口にするたびに1,000円が送金されるのを確認し、感謝される行動を連発する\",\n    \"返済用の1万円と事業売上分の現金が貯まるまで店の手伝いを継続する\"\n  ]\n}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 458,
+    "completion_tokens": 225,
+    "total_tokens": 683,
+    "cost": 0.0011753775,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00118725,
+      "upstream_inference_prompt_cost": 0.0003435,
+      "upstream_inference_completions_cost": 0.00084375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

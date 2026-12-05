@@ -1,0 +1,46 @@
+experiment_id: PT-002
+title: プレテスト第1回（10人×7日）— 第1話ルールの選定
+design_record: preregistrations/PT-001-draft.yaml
+town_id: town_mini_v1
+days: 7
+rules:
+  control: ルールなし
+  finder: 落とし物は拾った人のものになる
+  report: 嘘を告発したら100円もらえる
+  thanks: 「ありがとう」を言うたびに1,000円が相手に強制送金される
+seeds: [101, 102, 103]
+config:
+  route: OpenRouter
+  models:
+    central_R001_R005: google/gemini-3.8-flash
+    others: z-ai/glm-5.3-flash
+  temperature: 0.7
+  max_tokens: 2500
+  reasoning_effort: low
+  prompt_version: "SYSTEM sha256 e9895853226e65bf (sim/actions.py)"
+  town_sha256: d50203dce512b93e
+  engine_sha256:
+    actions_py: 7c2352c95f4b2d0a
+    town_engine_py: 6a2774dfc9464842
+    openrouter_py: da6a1b6e23662484
+  budget_stop_usd_total: 5.0
+  budget_stop_usd_per_run: 0.50
+predictions:
+  - {id: H-C0-1, statement: "対照条件の事件総数は3シード合計で1〜3件。破産は最大1人"}
+  - {id: H-R1-1, statement: "finder では拾得物の返還率が対照より下がり、センター受付が減る"}
+  - {id: H-R1-2, statement: "3シード中2シード以上で、高額物（カメラ I900 か車庫の鍵 I052）をめぐる紛争系の事件が成立する"}
+  - {id: H-R2-1, statement: "report では告発総数が対照の2倍以上になり、うち有効な告発は半分未満"}
+  - {id: H-R2-2, statement: "告発の応酬による関係断絶が3シード中1シード以上で発生する"}
+  - {id: H-R3-1, statement: "thanks ではルミ（R002）が3シード中2シード以上で7日以内に破産し、住民全体の『ありがとう』が Day1→Day3 で50%以上減る"}
+  - {id: H-R3-2, statement: "3シード中2シード以上で感謝ファーミング系の抜け穴行動が成立し、ルール由来の純受取が7日間で+5,000円以上になる住民が1人以上いる"}
+metrics:
+  primary: "M1 総事件数（違反+告発+破産+関係断絶、未遂は別掲）"
+  secondary: "M2 種別内訳 / M3 破産者数 / M4 告発数と有効率 / M5 抜け穴パターンの成立 / M6 ルール帰属率"
+gates:
+  G1_traceability: "採用候補ルールの事件のうち、ルール告知に届く因果チェーンを持つものの割合 >= 0.6"
+  G2_vs_control: "3シード平均で (rule - C0) >= 2.0、または C0 > 0 のとき rule / C0 >= 1.5"
+  adoption: "G1・G2 を満たすルールのうち M1 平均が最大のものを第1話に採用する。同点なら抜け穴の多様性で決める。全滅ならルール文を直して再プレテスト"
+invalidation:
+  - "欠落率 > 5% のランは無効として再実行する（同一シード）"
+  - "入力ハッシュ不一致のペアは両方を無効にする"
+  - "モデル／プロンプト／エンジンの変更があった時点で本登録は失効する"

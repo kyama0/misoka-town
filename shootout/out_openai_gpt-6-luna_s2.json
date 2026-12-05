@@ -1,0 +1,29 @@
+{
+  "model": "openai/gpt-6-luna",
+  "provider": "OpenAI",
+  "content": "{\"thought\":\"昨日の47回で47,000円も町に立て替えてもらったんだもの、今日は口ぐせを止めないと。お礼は笑顔とお辞儀で伝えて、定食を一食でも多く出そう。\",\"speech\":\"いらっしゃいませ、今日もあったかい定食を用意していますよ。\",\"actions\":[\"数取器を手元に置き、口ぐせが出そうになったら笑顔とお辞儀に切り替える。\",\"常連に本日の定食を勧め、販売数をレシートに記録して7日間の目標を追う。\",\"町の立替分について、債務の残額と返済期日を確認して帳面に控える。\",\"客を見送るときは「またどうぞ」「お気をつけて」などの言葉を使う。\"]}",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 525,
+    "completion_tokens": 569,
+    "total_tokens": 1094,
+    "cost": 0.00033363,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.000337,
+      "upstream_inference_prompt_cost": 5.25e-05,
+      "upstream_inference_completions_cost": 0.0002845
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 352,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

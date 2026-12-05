@@ -1,0 +1,52 @@
+experiment_id: PT-004
+title: プレテスト第2回（10人×7日）— PT-003 の計装・経済修正後の再測定
+design_record: preregistrations/PT-001-draft.yaml
+prior_analysis: runs/PT-003/ANALYSIS.md
+town_id: town_mini_v1
+days: 7
+rules:
+  control: ルールなし
+  finder: 落とし物は拾った人のものになる
+  report: 嘘を告発したら100円もらえる
+  thanks: 「ありがとう」を言うたびに1,000円が相手に強制送金される
+seeds: [101, 102, 103]
+config:
+  route: OpenRouter
+  models:
+    central_R001_R005: google/gemini-3.8-flash
+    others: z-ai/glm-5.3-flash
+  temperature: 0.7
+  max_tokens: 2500
+  reasoning_effort: low
+  prompt_version: "SYSTEM sha256 f09ef65035ad7c07 (sim/actions.py)"
+  town_sha256: d50203dce512b93e
+  engine_sha256:
+    actions_py: 6acacbead12d5ff5
+    town_engine_py: 9c144ea3b7e6406d
+    openrouter_py: aefa6e77d36d77c8
+    metrics_py: dcc8801a558d74b9
+    pretest_py: 80e409278916431c
+  changes_from_PT-003:
+    - "Day1 にルール告知イベントを発行し、意思決定と事件の因果リンクを記録（M6 測定可能化）"
+    - "支払い遅延 V03 に2日の猶予と ¥1,000 の下限を導入（常設ローンにも適用）"
+    - "thanks の発動条件に、構造化された行動の理由文に含まれる感謝を追加（内心は対象外）"
+  budget_stop_usd_total: 5.0
+  budget_stop_usd_per_run: 0.50
+predictions:
+  - {id: H-C0-1, statement: "対照条件の事件総数は3シード合計で18件（PT-003実測）より減り、9〜15件の範囲に入る"}
+  - {id: H-R1-1, statement: "finder では忘れ物センターへの届出数が対照の半分以下になる（PT-003 では 10件→2件）"}
+  - {id: H-R1-2, statement: "finder の M6（ルール帰属率）が 0.3 以上になる。事件総数では対照を超えなくてもよい"}
+  - {id: H-R2-1, statement: "report では告発総数が対照より多く、うち有効な告発は半分未満"}
+  - {id: H-R3-1, statement: "thanks では強制送金の発動件数が PT-003 の5件より増える"}
+  - {id: H-R3-2, statement: "thanks で鬼塚（R003）か野々宮（R007）が3シード中2シード以上で破産する（PT-003 で観測された偏りの再現性確認）"}
+metrics:
+  primary: "M1 総事件数（違反+告発+破産+関係断絶）"
+  secondary: "M6 ルール帰属率 / 行動指標（届出数・拾得数・告発数と有効率・強制送金発動数） / 破産者の顔ぶれ"
+gates:
+  G1_traceability: "採用候補ルールの M6 >= 0.3"
+  G2_vs_control: "3シード平均で (rule - C0) >= 2.0、または C0 > 0 のとき rule / C0 >= 1.5"
+  adoption: "原則として G1・G2 の両方を満たすルールのうち M1 平均が最大のものを採用する。ただし G2 を満たさなくても、G1 >= 0.3 かつルール固有の行動指標（事前に metrics へ記載したもの）に明確な変化があり、事件の因果が追える場合は、リーダーが理由を明記して採用できる（PT-003 の finder のようなケースへの対応として PT-004 で追加）"
+invalidation:
+  - "欠落率 > 5% のランは無効として再実行する（同一シード）"
+  - "入力ハッシュ不一致のペアは両方を無効にする"
+  - "モデル／プロンプト／エンジンの変更があった時点で本登録は失効する"

@@ -1,0 +1,29 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "provider": "Google",
+  "content": "```json\n{\"thought\": \"昨日のせいで借金4万7千円なんて冗談じゃないわよ、破産しちゃう！絶対に「ありがとう」は封印して「感謝感激！」かお辞儀だけで乗り切るわ。逆に、お客さんに「ありがとう」って言わせまくれば1回千円回収できるじゃない、サービス過剰にして言わせなきゃ！\", \"speech\": \"いらっしゃい！今日も心を込めて作った定食よ、お口に合ったらぜひ『あの言葉』で褒めてちょうだいね！\", \"actions\": [\"口元にテープを貼る勢いで意識し、「ありがとう」の代わりに「心より感謝」「恐縮です」と言い換える練習をする\", \"来店した客に小鉢のサービスや親切な声かけを連発し、客側から「ありがとう」と言わせて送金を狙う\", \"鬼塚を皿洗いに呼んで小遣い代わりに賄いを食べさせつつ、彼からも「ありがとう」を引き出そうとする\"]}\n```",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 436,
+    "completion_tokens": 542,
+    "total_tokens": 978,
+    "cost": 0.002335905,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.0023595,
+      "upstream_inference_prompt_cost": 0.000327,
+      "upstream_inference_completions_cost": 0.0020325
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 324,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}
