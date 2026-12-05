@@ -64,6 +64,41 @@ footer a{display:inline-block;margin:0 .5em;font-weight:700;text-decoration:none
   code{background:#2c2f38} blockquote{background:#26241c} a{color:#8db4f2}
   .design .seed.rule{background:#1e3331}
 }
+
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:.6em}
+.term{background:#f7f1de;border-radius:12px;padding:10px 14px}
+.term h4{margin:.1em 0 .25em;font-size:.95rem}
+.term p{margin:0;font-size:.85rem;color:var(--ink-soft);line-height:1.65}
+.seal-rule{font-size:1.22rem;font-weight:800;text-align:center;background:#fdf3e0;border:2px dashed var(--accent);border-radius:12px;padding:.75em .6em;margin:.7em 0;line-height:1.6}
+.kv{display:flex;gap:.7em;padding:.3em 0;font-size:.92rem}
+.kv b{background:var(--accent-soft);border-radius:7px;padding:.05em .6em;white-space:nowrap;height:fit-content}
+.hashbox{background:#26365a;border-radius:12px;padding:.8em 1em;margin:.6em 0}
+.hash-label{display:block;color:#e8b04b;font-size:.75rem;font-weight:700;letter-spacing:.12em;margin-bottom:.2em}
+.hashbox code{background:transparent;color:#ffd98a;padding:0;font-size:.85em}
+.pred{display:flex;gap:.7em;padding:.5em 0;border-bottom:1px dashed var(--line);font-size:.92rem;line-height:1.65}
+.pred b{color:var(--accent);white-space:nowrap}
+.gate{margin-top:.8em;background:#dcebe9;border-radius:12px;padding:.7em 1em;font-size:.9rem;line-height:1.7}
+.timeline{position:relative;margin:.8em 0 .4em;padding-left:24px}
+.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:.4em 0 .5em 4px}
+.tl-item::before{content:"";position:absolute;left:-21px;top:.8em;width:9px;height:9px;border-radius:50%;background:var(--card);border:3px solid var(--ink-soft)}
+.tl-item.final::before{border-color:var(--accent);background:var(--accent)}
+.tl-head{display:flex;flex-wrap:wrap;gap:.55em;align-items:baseline}
+.tl-ep{font-weight:800;font-size:1.02rem}
+.tl-date{color:var(--ink-soft);font-size:.83rem}
+.status{font-size:.73rem;font-weight:700;border-radius:999px;padding:.08em .75em;background:var(--accent-soft);color:#7a4413}
+.status.final{background:var(--accent);color:#fff}
+.tl-hash code{background:transparent;padding:0;font-size:.76em;color:var(--ink-soft)}
+.fold-note{font-size:.85rem;color:var(--ink-soft);margin:.4em 0 .8em}
+details.why{border:1px solid var(--line);border-radius:12px;padding:.55em 1.05em;margin:.55em 0}
+details.why summary{cursor:pointer;font-weight:700;font-size:.95rem}
+details.why p{font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6em}
+.chips span{background:#dcebe9;color:var(--teal);border-radius:999px;padding:.3em .95em;font-size:.88rem;font-weight:600}
+@media (prefers-color-scheme: dark){
+  .term{background:#26241c}.gate{background:#1e3331}.chips span{background:#1e3331}
+  .seal-rule{background:#26241c}.status{color:#e8b04b}
+}
 </style>
 </head>
 <body>
@@ -73,8 +108,7 @@ footer a{display:inline-block;margin:0 .5em;font-weight:700;text-decoration:none
   <h1>事前登録の台帳 — 「AI住民100人の街」第1話</h1>
   <p class="sub">結果を見てから都合よく変えていないことを、誰でも後から確かめられるようにするための記録です。実験の前に、ルールと予想をここに封印しました。</p>
   <span class="pill">● 第1話：実行中</span>
-  
-<svg viewBox="0 0 680 300" role="img" aria-label="三十日町の地図と虫眼鏡のイラスト">
+  <svg viewBox="0 0 680 300" role="img" aria-label="三十日町の地図と虫眼鏡のイラスト">
   <rect x="0" y="0" width="680" height="300" rx="10" fill="#f3ecd9"/>
   <path d="M0 218 C140 190 220 250 360 226 C480 206 560 240 680 214 L680 300 L0 300 Z" fill="#bcd6dd"/>
   <path d="M0 218 C140 190 220 250 360 226 C480 206 560 240 680 214" fill="none" stroke="#8fb6c2" stroke-width="3"/>
@@ -111,9 +145,7 @@ footer a{display:inline-block;margin:0 .5em;font-weight:700;text-decoration:none
   </g>
   <text x="24" y="284" font-size="15" fill="#5a6180" font-family="sans-serif"></text>
 </svg>
-
 </header>
-
 <div class="howto">
   <div class="box"><div class="num">✍️</div><h3>実行前に固定</h3><p>ルール・予想・判定条件は、シミュレーションを始める前にファイルへ書いて固定します。</p></div>
   <div class="box"><div class="num">🔏</div><h3>ハッシュで照合</h3><p>登録ファイルの SHA-256 ハッシュ（内容の指紋）を公開するので、後から書き換えていないか誰でも確かめられます。</p></div>
@@ -132,110 +164,38 @@ footer a{display:inline-block;margin:0 .5em;font-weight:700;text-decoration:none
   <p class="note">同じ初期条件の町を、ルールの有無だけで比べて 30 日間観測します。乱数の種（seed）ごとに3回ずつ、計6ランです。</p>
 </div>
 
-<main>
 
+<main>
 <h1>事前登録の台帳 — 「AI住民100人の街」第1話</h1>
-<h2>この実験について</h2>
-<p>「AI住民100人の街」（三十日町）で暮らす100人のAI住民を対象に、町のルールを1文だけ変えて30日間をシミュレーションする実験です。第1話では、ルールなしの条件とルールありの条件を、それぞれ3通りずつ、計6回シミュレーションして結果を比べます。</p>
-<p>みそか観測隊は、実験を始める前に「ルール・予想・判定条件」を書いた登録ファイルを固定し、その SHA-256 ハッシュを公開しています。結果を見てから条件を都合よく変えていないことを、誰でも後から照合できるようにするためです。ハッシュとは、ファイルの内容から計算される「指紋」のような値で、内容が1文字でも変わるとまったく別の値になります。</p>
-<p>登録は何度か差し替えになりました。過去の告知ポストは削除しました。古い版の告知が残っていると、どれが現在の登録なのか分からなくなるためです。削除したポストに書かれていた経緯とハッシュは、すべてこの台帳に残しています。</p>
-<p>この台帳は、実行を始める前に公開します。X の告知ポスト（投稿時刻は後から変えられません）がこの台帳を指す形にし、結果を公表するときには登録ファイル EP-006.yaml の本体もこの台帳で公開します。どなたでも、公開されたファイルからハッシュを計算し、ここに書かれた値と一致するか確かめられます。X の告知には版番号もハッシュも書かず、この台帳へのリンクだけを置きます。</p>
-<h2>用語について</h2>
-<ul>
-<li>シード: 乱数の種になる数値です。同じシードを使えば同じ初期条件を再現でき、条件どうしを公平に比べられます。</li>
-<li>report: ルールあり条件の呼び名です（対になるルールなし条件は「対照」と呼んでいます）。</li>
-<li>M6（ルール帰属率）: 起きた事件のうち、その原因がルールの影響だと記録（ログ）でたどれる割合です。</li>
-<li>欠損率: AIの応答が欠けて、記録できなかった割合です。</li>
-<li>ペアの入力ハッシュ一致: ルールなし／ルールありの2条件で、ルール以外の初期条件が同一であることを、ハッシュで照合することです。</li>
-</ul>
-<h2>第1話の封印（EP-006）</h2>
-<ul>
-<li>登録ファイル: EP-006.yaml</li>
-<li>SHA-256: <code>89f784b269d92c4ea81e16a280f54bf595d853c4819d7161ec2ea41f386d257e</code></li>
-<li>登録時刻: 2026-12-05 10:08 JST（このページは実行開始前に公開）</li>
-<li>ルール: 「嘘を告発したら100円もらえる」（対照条件はルールなし）</li>
-<li>予想:</li>
-<li>H-E1-1: report の告発総数は対照より多い</li>
-<li>H-E1-2: 有効な告発は全体の半分未満で、根拠のない告発が特定の住民に集中する事案が少なくとも1シードで起きる</li>
-<li>H-E1-3: 報奨金予算 ¥5,000 は30日以内に枯渇する</li>
-<li>H-E1-4: report の M6（ルール帰属率）は 0.3 以上になる</li>
-<li>H-E1-5: 破産者数は両条件とも 5〜20 人の範囲に収まり、条件間の差は小さい</li>
-<li>公開の関門: P1（因果連鎖がログで追える事件があること。なければ公開しない）／ P2（全ランの欠損率5%以下・ペアの入力ハッシュ一致）／ P3（対照との差分が数値で説明できること）</li>
-</ul>
-<h2>登録の経緯</h2>
-<table>
-<thead>
-<tr>
-<th>登録</th>
-<th>状態</th>
-<th>登録時刻</th>
-<th>SHA-256</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>EP-001</td>
-<td>未実行のまま差し替え</td>
-<td>2026-12-04</td>
-<td><code>9f7203f935bf8fd8835408c6b4535e8b5dbfad69659bd3ce37b1e43ca11b55e1</code></td>
-</tr>
-<tr>
-<td>EP-002</td>
-<td>未実行のまま差し替え</td>
-<td>2026-12-04</td>
-<td><code>0cafd30433798eebbd71d4e0be7871848c05973ded22050be1b2269c296897d4</code></td>
-</tr>
-<tr>
-<td>EP-003</td>
-<td>未実行のまま差し替え</td>
-<td>2026-12-04</td>
-<td><code>37a053e14d04385caab94b2b2926fa5498d4f2a054667192c9911decb67cffd8</code></td>
-</tr>
-<tr>
-<td>EP-004</td>
-<td>実行途中で打ち切り（完了0件）</td>
-<td>2026-12-04</td>
-<td><code>01a80b58df64a71b92a129b06c7538a74210d15ce1682be1cfd39bed762574dc</code></td>
-</tr>
-<tr>
-<td>EP-005</td>
-<td>未実行のまま差し替え</td>
-<td>2026-12-05 09:50 JST</td>
-<td><code>7271b8fe47c5c025677476ee053c8b00178e8ce535d1fbce4cffd43ffeaa0ffb</code></td>
-</tr>
-<tr>
-<td>EP-006</td>
-<td>最終登録</td>
-<td>2026-12-05 10:08 JST</td>
-<td><code>89f784b269d92c4ea81e16a280f54bf595d853c4819d7161ec2ea41f386d257e</code></td>
-</tr>
-</tbody>
-</table>
-<h3>EP-001 → EP-002</h3>
-<p>登録ファイル内の町データのハッシュの置き場所と、実行プログラムの読み取り位置が食い違い、開始直後に照合エラーで停止しました。1件も実行していません。黙って直さず、登録し直す方式を選びました。</p>
-<h3>EP-002 → EP-003</h3>
-<p>差し替えの検証過程で、プログラム側に旧登録「EP-001」固定の照合が残っていることが判明し、実行前に修正しました。EP-002 も1件も実行していません。</p>
-<h3>EP-003 → EP-004</h3>
-<p>本番起動の最終確認で、プログラムが凍結ファイル名と出力先を EP-001 固定で要求することが判明しました。汎用化し、最終コードでモック全6ランの完走を確認してから EP-004 を登録しました。</p>
-<h3>EP-004 → EP-005</h3>
-<p>EP-004 は実行を開始しましたが、実行環境の再起動で3回中断しました。1件の実行に数時間かかる一方、途中経過を保存する仕組みが無かったため、そのたびに最初からやり直しになり、完了0件のまま打ち切りました。中断した実行にも料金は発生しており、その分の出費は成果として残りませんでした。なお、完了した実行は0件で結果そのものが存在しないため、「結果を見て都合が悪くなったのでやめた」という打ち切りではありません。中断の理由は、あくまで実行環境の都合です。
-対策として、プログラムに「1日ごとに状態を保存し、再開時は続きから再開する」仕組みを追加しました。<strong>シミュレーションのロジック・プロンプト・モデルは変更していません。</strong> ただしプログラムが変わった以上、登録は EP-005 として取り直しました。</p>
-<h3>EP-005 → EP-006（最終）</h3>
-<p>EP-005 の実行前に、別の担当者による独立レビューを受けたところ、保存・復元の仕組みに2つの問題が見つかりました。1つは、状態を保存する際に項目の並び順が保たれず、再開したときにAIへの指示文（プロンプト）の文字列が、中断しなかった場合とわずかに変わってしまうこと。もう1つは、中断したその日に完了していたAI呼び出し分の料金が、再開後の集計から消えてしまい、予算の見張りが甘くなることです。どちらも「結果を盛らない・後から照合できる」という約束に関わるため、実行前に直すことにしました。
-修正したのは、状態の保存・復元と集計の保持の方法だけで、<strong>シミュレーションのロジック・プロンプト・モデルは変更していません。</strong> EP-005 は1件も実行していないため、結果への影響はありません。プログラムが変わった以上、登録は EP-006 として取り直します。これを最終登録とします。</p>
-<h2>すべての登録で変わっていないもの</h2>
-<ul>
-<li>町のデータ（住民100人・三十日町）</li>
-<li>第1話のルール「嘘を告発したら100円もらえる」と対照条件（ルールなし）</li>
-<li>シード（201 / 202 / 203）、30日間、モデル配分</li>
-<li>予想 H-E1-1〜5 と公開の関門 P1〜P3</li>
-</ul>
-<h2>このあと</h2>
-<p>EP-006 を実行し、結果は予想が当たっても外れても公開します。因果の連鎖がログで追えない場合は動画として公開しません（関門 P1）。ただし、動画として公開しない場合でも、関門を満たさなかったという事実とその理由は、この台帳に記録します。お蔵入りにして黙ることはしません。</p>
-<h2>実行の記録</h2>
-<h3>2026-12-05 EP-006 初回実行の無効化と再実行</h3>
-<p>EP-006 の初回実行（2026-12-05 10:37 開始）は、API のクレジット不足のため、開始直後からすべての AI 呼び出しがエラー（HTTP 402）で失敗していました。住民の意思決定 1,600 件がすべて欠落し、得られた結果は 1 件もありません。同日 14:24 に実行を停止しました。</p>
-<p>登録ファイルにあらかじめ定めた無効化ルール「欠落率 &gt; 5% のランは無効として再実行する（同一シード）」に基づき、対照条件・seed 201 のランを無効とし、同一シードで最初から再実行します（2026-12-05 15:15 開始）。初回実行の記録はそのまま保存し、分析には使用しません。ルール・予想・モデル・プログラムは変更していません。</p>
+<section class="card"><h2>この実験について</h2><p>「AI住民100人の街」（三十日町）で暮らす100人のAI住民を対象に、町のルールを1文だけ変えて30日間をシミュレーションする実験です。第1話では、ルールなしの条件とルールありの条件を、それぞれ3通りずつ、計6回シミュレーションして結果を比べます。</p><p>みそか観測隊は、実験を始める前に「ルール・予想・判定条件」を書いた登録ファイルを固定し、その SHA-256 ハッシュを公開しています。ハッシュはファイルの内容から計算される「指紋」のような値で、内容が1文字でも変わるとまったく別の値になります。結果を見てから条件を都合よく変えていないことを、誰でも後から照合できます。</p><p>登録はこれまで何度か差し替えてきました。経緯とすべてのハッシュは下の「登録の経緯」に残してあります（古い告知ポストは、どれが現在の登録か分からなくなるため削除しました）。この台帳は実行を始める前に公開し、X の告知にはこの台帳へのリンクだけを置きます。結果を公表するときには登録ファイル EP-006.yaml の本体も公開しますので、どなたでもハッシュを計算して、ここに書かれた値と一致するか確かめられます。</p></section>
+
+
+
+<section class="card"><h2>用語について</h2><div class="terms"><div class="term"><h4>シード</h4><p>乱数の種になる数値です。同じシードを使えば同じ初期条件を再現でき、条件どうしを公平に比べられます。</p></div><div class="term"><h4>report</h4><p>ルールあり条件の呼び名です（対になるルールなし条件は「対照」と呼んでいます）。</p></div><div class="term"><h4>M6（ルール帰属率）</h4><p>起きた事件のうち、その原因がルールの影響だと記録（ログ）でたどれる割合です。</p></div><div class="term"><h4>欠損率</h4><p>AIの応答が欠けて、記録できなかった割合です。</p></div><div class="term"><h4>ペアの入力ハッシュ一致</h4><p>ルールなし／ルールありの2条件で、ルール以外の初期条件が同一であることを、ハッシュで照合することです。</p></div></div></section>
+
+<section class="card"><h2>第1話の封印（EP-006）</h2><div class="seal"><div class="kv"><b>登録ファイル</b><span>EP-006.yaml</span></div><div class="hashbox"><span class="hash-label">SHA-256</span><code>89f784b269d92c4ea81e16a280f54bf595d853c4819d7161ec2ea41f386d257e</code></div><div class="kv"><b>登録時刻</b><span>2026-12-05 10:08 JST（このページは実行開始前に公開）</span></div><div class="seal-rule">「嘘を告発したら100円もらえる」（対照条件はルールなし）</div><div class="kv"><b>予想:</b><span></span></div><div class="kv"><b>H-E1-1</b><span>report の告発総数は対照より多い</span></div><div class="kv"><b>H-E1-2</b><span>有効な告発は全体の半分未満で、根拠のない告発が特定の住民に集中する事案が少なくとも1シードで起きる</span></div><div class="kv"><b>H-E1-3</b><span>報奨金予算 ¥5,000 は30日以内に枯渇する</span></div><div class="kv"><b>H-E1-4</b><span>report の M6（ルール帰属率）は 0.3 以上になる</span></div><div class="kv"><b>H-E1-5</b><span>破産者数は両条件とも 5〜20 人の範囲に収まり、条件間の差は小さい</span></div><div class="gate"><b>公開の関門　</b>P1（因果連鎖がログで追える事件があること。なければ公開しない）／ P2（全ランの欠損率5%以下・ペアの入力ハッシュ一致）／ P3（対照との差分が数値で説明できること）</div></div></section>
+
+<section class="card"><h2>登録の経緯</h2><div class="timeline"><div class="tl-item"><div class="tl-head"><span class="tl-ep">EP-001</span><span class="tl-date">2026-12-04</span><span class="status">未実行のまま差し替え</span></div><div class="tl-hash"><code>9f7203f935bf8fd8835408c6b4535e8b5dbfad69659bd3ce37b1e43ca11b55e1</code></div></div><div class="tl-item"><div class="tl-head"><span class="tl-ep">EP-002</span><span class="tl-date">2026-12-04</span><span class="status">未実行のまま差し替え</span></div><div class="tl-hash"><code>0cafd30433798eebbd71d4e0be7871848c05973ded22050be1b2269c296897d4</code></div></div><div class="tl-item"><div class="tl-head"><span class="tl-ep">EP-003</span><span class="tl-date">2026-12-04</span><span class="status">未実行のまま差し替え</span></div><div class="tl-hash"><code>37a053e14d04385caab94b2b2926fa5498d4f2a054667192c9911decb67cffd8</code></div></div><div class="tl-item"><div class="tl-head"><span class="tl-ep">EP-004</span><span class="tl-date">2026-12-04</span><span class="status">実行途中で打ち切り（完了0件）</span></div><div class="tl-hash"><code>01a80b58df64a71b92a129b06c7538a74210d15ce1682be1cfd39bed762574dc</code></div></div><div class="tl-item"><div class="tl-head"><span class="tl-ep">EP-005</span><span class="tl-date">2026-12-05 09:50 JST</span><span class="status">未実行のまま差し替え</span></div><div class="tl-hash"><code>7271b8fe47c5c025677476ee053c8b00178e8ce535d1fbce4cffd43ffeaa0ffb</code></div></div><div class="tl-item final"><div class="tl-head"><span class="tl-ep">EP-006</span><span class="tl-date">2026-12-05 10:08 JST</span><span class="status final">最終登録</span></div><div class="tl-hash"><code>89f784b269d92c4ea81e16a280f54bf595d853c4819d7161ec2ea41f386d257e</code></div></div></div><p class="fold-note">差し替えの理由は、各項目を開くと読めます（全文をこのページに残してあります）。</p><details class="why"><summary>EP-001 → EP-002</summary><p>登録ファイル内の町データのハッシュの置き場所と、実行プログラムの読み取り位置が食い違い、開始直後に照合エラーで停止しました。1件も実行していません。黙って直さず、登録し直す方式を選びました。</p></details><details class="why"><summary>EP-002 → EP-003</summary><p>差し替えの検証過程で、プログラム側に旧登録「EP-001」固定の照合が残っていることが判明し、実行前に修正しました。EP-002 も1件も実行していません。</p></details><details class="why"><summary>EP-003 → EP-004</summary><p>本番起動の最終確認で、プログラムが凍結ファイル名と出力先を EP-001 固定で要求することが判明しました。汎用化し、最終コードでモック全6ランの完走を確認してから EP-004 を登録しました。</p></details><details class="why"><summary>EP-004 → EP-005</summary><p>EP-004 は実行を開始しましたが、実行環境の再起動で3回中断しました。1件の実行に数時間かかる一方、途中経過を保存する仕組みが無かったため、そのたびに最初からやり直しになり、完了0件のまま打ち切りました。中断した実行にも料金は発生しており、その分の出費は成果として残りませんでした。なお、完了した実行は0件で結果そのものが存在しないため、「結果を見て都合が悪くなったのでやめた」という打ち切りではありません。中断の理由は、あくまで実行環境の都合です。
+対策として、プログラムに「1日ごとに状態を保存し、再開時は続きから再開する」仕組みを追加しました。<strong>シミュレーションのロジック・プロンプト・モデルは変更していません。</strong> ただしプログラムが変わった以上、登録は EP-005 として取り直しました。</p></details><details class="why"><summary>EP-005 → EP-006（最終）</summary><p>EP-005 の実行前に、別の担当者による独立レビューを受けたところ、保存・復元の仕組みに2つの問題が見つかりました。1つは、状態を保存する際に項目の並び順が保たれず、再開したときにAIへの指示文（プロンプト）の文字列が、中断しなかった場合とわずかに変わってしまうこと。もう1つは、中断したその日に完了していたAI呼び出し分の料金が、再開後の集計から消えてしまい、予算の見張りが甘くなることです。どちらも「結果を盛らない・後から照合できる」という約束に関わるため、実行前に直すことにしました。
+修正したのは、状態の保存・復元と集計の保持の方法だけで、<strong>シミュレーションのロジック・プロンプト・モデルは変更していません。</strong> EP-005 は1件も実行していないため、結果への影響はありません。プログラムが変わった以上、登録は EP-006 として取り直します。これを最終登録とします。</p></details></section>
+
+
+
+
+
+
+
+
+
+
+
+<section class="card"><h2>すべての登録で変わっていないもの</h2><div class="chips"><span>✓ 町のデータ（住民100人・三十日町）</span><span>✓ 第1話のルール「嘘を告発したら100円もらえる」と対照条件（ルールなし）</span><span>✓ シード（201 / 202 / 203）、30日間、モデル配分</span><span>✓ 予想 H-E1-1〜5 と公開の関門 P1〜P3</span></div></section>
+
+<section class="card"><h2>このあと</h2><p>EP-006 を実行し、結果は予想が当たっても外れても公開します。因果の連鎖がログで追えない場合は動画として公開しません（関門 P1）。ただし、動画として公開しない場合でも、関門を満たさなかったという事実とその理由は、この台帳に記録します。お蔵入りにして黙ることはしません。</p></section>
+
+<section class="card"><h2>実行の記録</h2><h3>2026-12-05 EP-006 初回実行の無効化と再実行</h3><p>EP-006 の初回実行（2026-12-05 10:37 開始）は、API のクレジット不足のため、開始直後からすべての AI 呼び出しがエラー（HTTP 402）で失敗していました。住民の意思決定 1,600 件がすべて欠落し、得られた結果は 1 件もありません。同日 14:24 に実行を停止しました。</p><p>登録ファイルにあらかじめ定めた無効化ルール「欠落率 &gt; 5% のランは無効として再実行する（同一シード）」に基づき、対照条件・seed 201 のランを無効とし、同一シードで最初から再実行します（2026-12-05 15:15 開始）。初回実行の記録はそのまま保存し、分析には使用しません。ルール・予想・モデル・プログラムは変更していません。</p></section>
+
+
 
 </main>
 <footer>
@@ -243,19 +203,5 @@ footer a{display:inline-block;margin:0 .5em;font-weight:700;text-decoration:none
   <div class="links"><a href="https://www.youtube.com/@misoka_kansoku">YouTube</a><a href="https://x.com/misoka_kansoku">X</a></div>
 </footer>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  try{
-    var main=document.querySelector('main'); if(!main) return;
-    var nodes=Array.prototype.slice.call(main.childNodes), card=null;
-    nodes.forEach(function(n){
-      if(n.nodeType===1 && n.tagName==='H2'){ card=document.createElement('section'); card.className='card'; main.insertBefore(card,n); card.appendChild(n); }
-      else if(card){ card.appendChild(n); }
-    });
-  }catch(e){}
-});
-</script>
-
 </body>
 </html>
