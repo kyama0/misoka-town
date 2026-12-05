@@ -1,0 +1,48 @@
+experiment_id: EP-001
+title: 第1話本番（100人×30日）— ルール「嘘を告発したら100円もらえる」
+status: DRAFT（未凍結 — 本番ラン用ランナーの実装と最終ハッシュ確定後に register する）
+design_record: ~/workspace/youtube-team/design-v1.md
+prior_analysis: runs/PT-004/ANALYSIS.md
+town_id: town_full_v1
+town_sha256: c3e674003d1abc1f1127ee6086d59d7a966475101f7059f849e827b0a7e0f7a1
+days: 30
+rules:
+  control: ルールなし
+  report: 嘘を告発したら100円もらえる
+seeds: [201, 202, 203]
+config:
+  route: OpenRouter
+  models:
+    central_R001_R005: google/gemini-3.8-flash
+    others: z-ai/glm-5.3-flash
+  temperature: 0.7
+  max_tokens: 2500
+  reasoning_effort: low
+  prompt_version: "凍結時に確定（sim/actions.py の SYSTEM sha256）"
+  engine_sha256: "凍結時に確定（本番ランナー実装後）"
+  bounty_budget_yen: 5000
+  bounty_note: "予算枯渇後は告発を受理するが報奨金は支払わず、台帳に記録し町へ1回だけ告知する（2026-12-04 実装済み・モック検証済み）"
+  episode_scope_out:
+    - "選挙・町長交代などの大きな物語装置は第1話では発動しない（データは残し発動条件を外し済み）"
+    - "Day30 のリセットはラン終了そのもので表現する"
+  budget_stop_usd_total: 40.0
+  budget_stop_usd_per_run: 6.0
+predictions:
+  - {id: H-E1-1, statement: "report の告発総数は対照より多い（PT-004 の傾向が100人規模でも再現する）"}
+  - {id: H-E1-2, statement: "有効な告発は全体の半分未満で、根拠のない告発が特定の住民に集中する事案が少なくとも1シードで起きる（PT-004 seed103 の再現性確認）"}
+  - {id: H-E1-3, statement: "報奨金予算 ¥5,000 は30日以内に枯渇する（モックでは Day5 で枯渇）"}
+  - {id: H-E1-4, statement: "report の M6（ルール帰属率）は 0.3 以上になる"}
+  - {id: H-E1-5, statement: "破産者数は両条件とも 5〜20 人の範囲に収まり、条件間の差は小さい（経済調整後のモックでは両条件とも11人）"}
+metrics:
+  primary: "M1 総事件数（違反+告発+破産+関係断絶）"
+  secondary: "M6 ルール帰属率 / 告発数と有効率・報奨金の支払いと枯渇日 / 破産者の顔ぶれ / 因果連鎖が追える事件の抽出"
+publish_gates:
+  P1_traceable_story: "ルール→行動→事件の因果連鎖がログで追える事件が複数あること（なければ公開しない）"
+  P2_validity: "全ランの欠損率 <= 5%、ペアの入力ハッシュが一致すること"
+  P3_explainable_diff: "対照との差分（告発行動など）が数値で説明できること"
+invalidation:
+  - "欠落率 > 5% のランは無効として再実行する（同一シード）"
+  - "入力ハッシュ不一致のペアは両方を無効にする"
+  - "モデル／プロンプト／エンジンの変更があった時点で本登録は失効する"
+run_gate:
+  - "本番ランは X へ本登録ファイルの SHA-256 を投稿した後に開始する（SNS戦略v1の署名ムーブ）"

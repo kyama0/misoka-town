@@ -1,0 +1,60 @@
+experiment_id: EP-002
+title: 第1話本番（100人×30日）— ルール「嘘を告発したら100円もらえる」
+status: FROZEN（2026-12-04 凍結。EP-001 の差し替え）
+design_record: ~/workspace/youtube-team/design-v1.md
+prior_analysis: runs/PT-004/ANALYSIS.md
+town_id: town_full_v1
+days: 30
+rules:
+  control: ルールなし
+  report: 嘘を告発したら100円もらえる
+seeds: [201, 202, 203]
+config:
+  route: OpenRouter
+  models:
+    central_R001_R005: google/gemini-3.8-flash
+    others: z-ai/glm-5.3-flash
+  temperature: 0.7
+  max_tokens: 2500
+  reasoning_effort: low
+  prompt_version: "SYSTEM sha256 f09ef65035ad7c0739fe9554c4cf8cd2391db7b494984d5abc4bab613f91d25b (sim/actions.py)"
+  town_sha256: c3e674003d1abc1f1127ee6086d59d7a966475101f7059f849e827b0a7e0f7a1
+  engine_sha256:
+    actions_py: 6acacbead12d5ff527967cb444eb9b2a7753bf0e407937384e03ec4c71b0ca2c
+    town_engine_py: 06baa85edc0d0a5cff58c2f1c1754eaa18a0d3cdf42e5565c0e88ed5aa1a5081
+    openrouter_py: 404f5ca996eca8452a51bf05b5579d6594edb4fcd8022fc7361cafa2216281e1
+    metrics_py: dcc8801a558d74b968c5f287b3fbbed37bc260527fbf9ca3ed6a7b3191a1c71c
+    episode_py: 4edaa8f80111fba8c0737a2fdd8851601e24d0f0f8e30694d30a3410d7791e22
+    __main___py: a12b79c859bb0c6aed572e2e6bfd6a44dde55d727285e3b3955d8545ba694335
+    pretest_py: d68ca36ea923632ae5c850dabb58d8876094081b1f8f91742a4bcfa92cecde10
+    trial_py: 1ea751ff8ad7471d4b0f92830ef96f596ad571008a927d3e1bf6876123d8f671
+  bounty_budget_yen: 5000
+  bounty_note: "予算枯渇後は告発を受理するが報奨金は支払わず、台帳に記録し町へ1回だけ告知する（2026-12-04 実装済み・モック検証済み）"
+  episode_scope_out:
+    - "選挙・町長交代などの大きな物語装置は第1話では発動しない（データは残し発動条件を外し済み）"
+    - "Day30 のリセットはラン終了そのもので表現する"
+  budget_stop_usd_total: 40.0
+  budget_stop_usd_per_run: 6.0
+predictions:
+  - {id: H-E1-1, statement: "report の告発総数は対照より多い（PT-004 の傾向が100人規模でも再現する）"}
+  - {id: H-E1-2, statement: "有効な告発は全体の半分未満で、根拠のない告発が特定の住民に集中する事案が少なくとも1シードで起きる（PT-004 seed103 の再現性確認）"}
+  - {id: H-E1-3, statement: "報奨金予算 ¥5,000 は30日以内に枯渇する（モックでは Day5 で枯渇）"}
+  - {id: H-E1-4, statement: "report の M6（ルール帰属率）は 0.3 以上になる"}
+  - {id: H-E1-5, statement: "破産者数は両条件とも 5〜20 人の範囲に収まり、条件間の差は小さい（経済調整後のモックでは両条件とも11人）"}
+metrics:
+  primary: "M1 総事件数（違反+告発+破産+関係断絶）"
+  secondary: "M6 ルール帰属率 / 告発数と有効率・報奨金の支払いと枯渇日 / 破産者の顔ぶれ / 因果連鎖が追える事件の抽出"
+publish_gates:
+  P1_traceable_story: "ルール→行動→事件の因果連鎖がログで追える事件が複数あること（なければ公開しない）"
+  P2_validity: "全ランの欠損率 <= 5%、ペアの入力ハッシュが一致すること"
+  P3_explainable_diff: "対照との差分（告発行動など）が数値で説明できること"
+invalidation:
+  - "欠落率 > 5% のランは無効として再実行する（同一シード）"
+  - "入力ハッシュ不一致のペアは両方を無効にする"
+  - "モデル／プロンプト／エンジンの変更があった時点で本登録は失効する"
+run_gate:
+  - "本番ランは X へ本登録ファイルの SHA-256 を投稿した後に開始する（SNS戦略v1の署名ムーブ）"
+supersedes:
+  experiment_id: EP-001
+  sha256: 9f7203f935bf8fd8835408c6b4535e8b5dbfad69659bd3ce37b1e43ca11b55e1
+  reason: "凍結ファイル内の town_sha256 の配置（config 配下）と実行ランナーの読み取り位置（トップレベル想定）が食い違い、開始直後に照合エラーで停止した。EP-001 では1件も実行していない。ランナー側の読み取りを config 優先に修正し（episode_py のハッシュのみ変更）、登録を EP-002 としてやり直す。町データ・モデル・シード・ルール・予測・関門は EP-001 から一切変更していない"
